@@ -11,8 +11,10 @@
 - [ ] Publish on lod.podiumkunst.net (see `data-catalogs.md` in the `lod.podiumkunst.net`
       repository): static files for the IRIs, and the catalogs in their own QLever index
       (`/sparql/catalog`, one named graph per catalog IRI), both from one delivery:
-  - [ ] HTML pages for each dataset and catalog, and the overview page `/datasets`.
-  - [ ] `uv run datasets.py package`: the delivery archive from `output/`.
-  - [ ] A GitHub Action that delivers `output/` on every push to `main` that changes it.
-- [ ] Decide whether to restructure `datasets.py` into classes, like the NADD script:
-      a `DatasetWriter` per organisation and a `ProfileValidator` that holds the NDE profile.
+  - [x] HTML pages for each dataset and catalog, and the overview page `/datasets`.
+  - [x] ~~`uv run datasets.py package`~~ not needed: `output/` is the delivery
+        (`tar -czf - -C output .`).
+  - [x] A GitHub Action that delivers `output/` on every push to `main` that changes it
+        (`.github/workflows/publish.yml`).
+  - [ ] Set up the server side (deploy key, secrets, NGINX; see `data-catalogs.md` in the
+        `lod.podiumkunst.net` repository), then the first delivery.

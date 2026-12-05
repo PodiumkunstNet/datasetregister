@@ -1,0 +1,78 @@
+# Publishes output/ on lod.podiumkunst.net: on every push to main that changes output/, or by hand
+# (Actions → "Publish on lod.podiumkunst.net" → Run workflow).
+#
+# output/ is sent as it is committed (no rebuild here: a build fills in today's date where
+# date_modified is missing). On the server, receive-catalog.sh checks the delivery, rebuilds the
+# catalog index and only then puts the files live; if it refuses the delivery, this job fails and
+# the log shows why. See data-catalogs.md in the lod.podiumkunst.net repository.
+#
+# Needs, in Settings → Secrets and variables → Actions:
+#   secret   LOD_DEPLOY_KEY   private SSH key that may only run receive-catalog.sh
+#   secret   LOD_KNOWN_HOSTS  the server's host key (ssh-keyscan -t ed25519 lod.podiumkunst.net)
+#   variable LOD_SSH_USER     the user that owns /srv/lod on the server
+#   variable LOD_SSH_PORT     optional, default 22
+# Without LOD_DEPLOY_KEY the job does nothing (it only says so).
+
+name: Publish on lod.podiumkunst.net
+
+on:
+  push:
+    branches: [main]
+    paths: ["output/**"]
+  workflow_dispatch:
+
+# One delivery at a time; a newer one waits for the running one
+concurrency:
+  group: publish-lod
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check the settings
+        id: settings
+        env:
+          LOD_DEPLOY_KEY: ${{ secrets.LOD_DEPLOY_KEY }}
+          LOD_KNOWN_HOSTS: ${{ secrets.LOD_KNOWN_HOSTS }}
+          LOD_SSH_USER: ${{ vars.LOD_SSH_USER }}
+        run: |
+          if [ -z "$LOD_DEPLOY_KEY" ]; then
+            echo "::notice::No LOD_DEPLOY_KEY secret: nothing published."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          [ -n "$LOD_KNOWN_HOSTS" ] || { echo "::error::The LOD_KNOWN_HOSTS secret is missing"; exit 1; }
+          [ -n "$LOD_SSH_USER" ] || { echo "::error::The LOD_SSH_USER variable is missing"; exit 1; }
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+
+      - name: Check out
+        if: steps.settings.outputs.ready == 'true'
+        uses: actions/checkout@v4
+
+      - name: Deliver output/ to receive-catalog.sh
+        if: steps.settings.outputs.ready == 'true'
+        env:
+          LOD_DEPLOY_KEY: ${{ secrets.LOD_DEPLOY_KEY }}
+          LOD_KNOWN_HOSTS: ${{ secrets.LOD_KNOWN_HOSTS }}
+          LOD_SSH_USER: ${{ vars.LOD_SSH_USER }}
+          LOD_SSH_PORT: ${{ vars.LOD_SSH_PORT || '22' }}
+        run: |
+          set -euo pipefail
+          install -m 700 -d ~/.ssh
+          ( umask 077; printf '%s\n' "$LOD_DEPLOY_KEY" > ~/.ssh/lod-deploy-key )
+          printf '%s\n' "$LOD_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          ls output/datacatalog/*.ttl > /dev/null   # stop early if there is nothing to deliver
+          # The key can only run receive-catalog.sh, which reads the archive from stdin
+          tar -czf - -C output . | ssh -T -i ~/.ssh/lod-deploy-key -p "$LOD_SSH_PORT" \
+            -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
+            -o UserKnownHostsFile="$HOME/.ssh/known_hosts" \
+            "$LOD_SSH_USER@lod.podiumkunst.net"
+
+      - name: Remove the key
+        if: always()
+        run: rm -f ~/.ssh/lod-deploy-key
