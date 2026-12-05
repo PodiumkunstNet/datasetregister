@@ -19,6 +19,9 @@ Installeer [`uv`](https://docs.astral.sh/uv/) en doe eenmalig een `uv sync` in d
 
 De gemaakte beschrijvingen komen in `output/<organisatie>/` te staan.
 
+**Let op:** voor publicatie moet elke datacatalogus én dataset altijd zowel een Turtle (`.ttl`) als JSON-LD (`.jsonld`) versie hebben.
+`lod.podiumkunst.net` serveert de IRI's als statische bestanden en kiest het formaat op basis van de `Accept`-header. 
+
 ### Een organisatie of dataset toevoegen
 
 Elke organisatie heeft een eigen map met een `organisations/<organisatie>/datasets.toml`. 
