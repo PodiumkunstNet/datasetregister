@@ -1,6 +1,6 @@
 @prefix schema: <https://schema.org/> .
 
-<https://data.podiumkunst.net/dataset/som-dutch-sheet-music> a schema:Dataset ;
+<https://lod.podiumkunst.net/dataset/som-dutch-sheet-music> a schema:Dataset ;
     schema:creator <https://www.omroepmuziek.nl> ;
     schema:dateCreated "2017-01-01"^^schema:Date ;
     schema:dateModified "2026-03-12"^^schema:Date ;
@@ -21,12 +21,21 @@
             schema:name "SPARQL-endpoint"@en,
                 "SPARQL-endpoint"@nl ;
             schema:usageInfo <https://www.w3.org/TR/sparql11-protocol/> ] ;
-    schema:identifier "https://data.podiumkunst.net/dataset/som-dutch-sheet-music" ;
+    schema:identifier "https://lod.podiumkunst.net/dataset/som-dutch-sheet-music" ;
     schema:inLanguage "en-US",
         "nl-NL" ;
-    schema:includedInDataCatalog <https://data.podiumkunst.net/datacatalog/som> ;
-    schema:keywords "composers"@en,
+    schema:includedInDataCatalog <https://lod.podiumkunst.net/datacatalog/som> ;
+    schema:keywords "The Netherlands"@en,
+        "arrangements"@en,
+        "composers"@en,
+        "compositions"@en,
+        "linked data"@en,
+        "music"@en,
+        "music ensembles"@en,
+        "public broadcasting corporations"@en,
+        "radio"@en,
         "sheet music"@en,
+        "television"@en,
         "Nederland"@nl,
         "arrangementen"@nl,
         "bladmuziek"@nl,
@@ -43,7 +52,7 @@
         "Muziekschatten DataSpace"@nl ;
     schema:publisher <https://www.omroepmuziek.nl> ;
     schema:spatialCoverage <https://www.geonames.org/2750405> ;
-    schema:temporalCoverage "1500/.." ;
+    schema:temporalCoverage "1900/.." ;
     schema:url <https://data.muziekschatten.nl> ;
     schema:version "1.0" .
 

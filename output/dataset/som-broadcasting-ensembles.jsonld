@@ -3,26 +3,26 @@
     "@vocab": "https://schema.org/"
   },
   "@type": "Dataset",
-  "@id": "https://data.podiumkunst.net/dataset/som-persons-in-music",
-  "identifier": "https://data.podiumkunst.net/dataset/som-persons-in-music",
+  "@id": "https://lod.podiumkunst.net/dataset/som-broadcasting-ensembles",
+  "identifier": "https://lod.podiumkunst.net/dataset/som-broadcasting-ensembles",
   "name": [
     {
       "@language": "en",
-      "@value": "People in music"
+      "@value": "Broadcasting ensembles"
     },
     {
       "@language": "nl",
-      "@value": "Muziekpersonen"
+      "@value": "Omroepensembles"
     }
   ],
   "description": [
     {
       "@language": "en",
-      "@value": "Linked Open Data Terminology resource for the unambiguous identification of persons in the music domain. Contains richly metadated personal entities that have a relationship with the sheet music collection of the Stichting Omroep Muziek. This includes composers, arrangers, lyricists, songwriters and performing artists."
+      "@value": "Linked Open Data Terminology resource for the unambiguous identification of persons in the music domain. Contains richly metadated personal entities that have a relationship with the sheet music collection of the Stichting Omroep Muziek. This includes bigbands, light orchestras, chamber ensembles, combo's, vocal ensembles all having performed on Dutch radio and television (tv)."
     },
     {
       "@language": "nl",
-      "@value": "Linked Open Data Terminologiebron ten behoeve van eenduidige identificatie van en informatievoorziening over muziekpersonen. Bevat rijk gemetadateerde persoonsentiteiten die een relatie hebben met de bladmuziekcollectie van de Stichting Omroep Muziek. Denk hierbij aan met name componisten, arrangeurs, liedschrijvers en uitvoerenden."
+      "@value": "Linked Open Data Terminologiebron ten behoeve van eenduidige identificatie van en informatievoorziening over omroepensembles. Bevat rijk gemetadateerde ensemble-entiteiten die een relatie hebben met de bladmuziekcollectie van de Stichting Omroep Muziek. Denk hierbij aan met name bigbands, amusementsorkesten, combo's, kamermuziekensembles, mandoline-orkesten, accordeonensembles, vocale ensembles die hebben opgetreden voor radio en televisie (tv)."
     }
   ],
   "dateCreated": {
@@ -30,20 +30,17 @@
     "@type": "Date"
   },
   "dateModified": {
-    "@value": "2026-03-12",
+    "@value": "2026-11-16",
     "@type": "Date"
   },
   "datePublished": {
     "@value": "2017-12-31",
     "@type": "Date"
   },
-  "inLanguage": [
-    "nl-NL",
-    "en-US"
-  ],
+  "inLanguage": "nl",
   "version": "1.0",
   "includedInDataCatalog": {
-    "@id": "https://data.podiumkunst.net/datacatalog/som"
+    "@id": "https://lod.podiumkunst.net/datacatalog/som"
   },
   "keywords": [
     {
@@ -52,19 +49,19 @@
     },
     {
       "@language": "nl",
-      "@value": "arrangeurs"
+      "@value": "bandleiders"
     },
     {
       "@language": "nl",
-      "@value": "musici"
+      "@value": "orkestleiders"
     },
     {
       "@language": "nl",
-      "@value": "componisten"
+      "@value": "dirigenten"
     },
     {
       "@language": "nl",
-      "@value": "muzikanten"
+      "@value": "omroepensembles"
     },
     {
       "@language": "en",
@@ -72,15 +69,23 @@
     },
     {
       "@language": "en",
-      "@value": "composers"
+      "@value": "band leaders"
     },
     {
       "@language": "en",
-      "@value": "arrangers"
+      "@value": "broadcasting ensembles"
     },
     {
       "@language": "en",
-      "@value": "musicians"
+      "@value": "conductors"
+    },
+    {
+      "@language": "en",
+      "@value": "lyricists"
+    },
+    {
+      "@language": "en",
+      "@value": "songwriters"
     }
   ],
   "license": {
@@ -89,7 +94,7 @@
   "spatialCoverage": {
     "@id": "https://www.geonames.org/2750405"
   },
-  "temporalCoverage": "1500/..",
+  "temporalCoverage": "1920/..",
   "url": {
     "@id": "https://data.muziekschatten.nl"
   },
@@ -163,17 +168,14 @@
         "@type": "Date"
       },
       "dateModified": {
-        "@value": "2026-03-12",
+        "@value": "2026-11-16",
         "@type": "Date"
       },
       "datePublished": {
         "@value": "2017-12-31",
         "@type": "Date"
       },
-      "inLanguage": [
-        "nl-NL",
-        "en-US"
-      ],
+      "inLanguage": "nl",
       "usageInfo": {
         "@id": "https://www.w3.org/TR/sparql11-protocol/"
       },

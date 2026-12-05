@@ -3,26 +3,26 @@
     "@vocab": "https://schema.org/"
   },
   "@type": "Dataset",
-  "@id": "https://data.podiumkunst.net/dataset/som-dutch-sheet-music",
-  "identifier": "https://data.podiumkunst.net/dataset/som-dutch-sheet-music",
+  "@id": "https://lod.podiumkunst.net/dataset/som-persons-in-music",
+  "identifier": "https://lod.podiumkunst.net/dataset/som-persons-in-music",
   "name": [
     {
       "@language": "en",
-      "@value": "Sheet music treasures"
+      "@value": "People in music"
     },
     {
       "@language": "nl",
-      "@value": "Muziekschatten DataSpace"
+      "@value": "Muziekpersonen"
     }
   ],
   "description": [
     {
       "@language": "en",
-      "@value": "Linked Open dataset on the sheet music contained in the collection of the Stichting Omroep Muziek and music-related persons and ensembles. This includes structured bibliographic descriptions of both published (ruleset: ISBD-PM) and unpublished, handwritten musical materials in various styles, genres and performance media. The unpublished category concerns music manuscripts that were written/arranged especially for the radio and television ensembles in the period from 1925 to the present day. Related names have been and will be standardised and published as such."
+      "@value": "Linked Open Data Terminology resource for the unambiguous identification of persons in the music domain. Contains richly metadated personal entities that have a relationship with the sheet music collection of the Stichting Omroep Muziek. This includes composers, arrangers, lyricists, songwriters and performing artists."
     },
     {
       "@language": "nl",
-      "@value": "Linked Open dataset over de bladmuziek van de Nederlandse publieke omroep en muziekgerelateerde personen en ensembles. Deze omvat gestructureerde bibliografische beschrijvingen van zowel uitgegeven (regelset: ISBD-PM) als ongepubliceerde, handgeschreven muziekmaterialen in diverse stijlen, genres en bezettingen. De ongepubliceerde categorie betreft muziekmanuscripten die speciaal voor de omroepensembles zijn geschreven/gearrangeerd en voor radio en televisie zijn uitgevoerd in de periode tussen 1925 tot nu. Hieraan gerelateerde namen zijn en worden zoveel mogelijk gestandaardiseerd en als zodanig gepubliceerd."
+      "@value": "Linked Open Data Terminologiebron ten behoeve van eenduidige identificatie van en informatievoorziening over muziekpersonen. Bevat rijk gemetadateerde persoonsentiteiten die een relatie hebben met de bladmuziekcollectie van de Stichting Omroep Muziek. Denk hierbij aan met name componisten, arrangeurs, liedschrijvers en uitvoerenden."
     }
   ],
   "dateCreated": {
@@ -37,13 +37,10 @@
     "@value": "2017-12-31",
     "@type": "Date"
   },
-  "inLanguage": [
-    "nl-NL",
-    "en-US"
-  ],
+  "inLanguage": "nl",
   "version": "1.0",
   "includedInDataCatalog": {
-    "@id": "https://data.podiumkunst.net/datacatalog/som"
+    "@id": "https://lod.podiumkunst.net/datacatalog/som"
   },
   "keywords": [
     {
@@ -52,11 +49,11 @@
     },
     {
       "@language": "nl",
-      "@value": "linked data"
+      "@value": "arrangeurs"
     },
     {
       "@language": "nl",
-      "@value": "bladmuziek"
+      "@value": "musici"
     },
     {
       "@language": "nl",
@@ -64,39 +61,47 @@
     },
     {
       "@language": "nl",
-      "@value": "composities"
+      "@value": "muzikanten"
     },
     {
       "@language": "nl",
-      "@value": "arrangementen"
+      "@value": "tekstdichters"
     },
     {
       "@language": "nl",
-      "@value": "Nederland"
+      "@value": "liedjesschrijvers"
     },
     {
       "@language": "nl",
-      "@value": "publieke omroep"
-    },
-    {
-      "@language": "nl",
-      "@value": "radio"
-    },
-    {
-      "@language": "nl",
-      "@value": "televisie"
-    },
-    {
-      "@language": "nl",
-      "@value": "omroepensembles"
+      "@value": "vocalisten"
     },
     {
       "@language": "en",
-      "@value": "sheet music"
+      "@value": "music"
     },
     {
       "@language": "en",
       "@value": "composers"
+    },
+    {
+      "@language": "en",
+      "@value": "arrangers"
+    },
+    {
+      "@language": "en",
+      "@value": "musicians"
+    },
+    {
+      "@language": "en",
+      "@value": "lyricists"
+    },
+    {
+      "@language": "en",
+      "@value": "songwriters"
+    },
+    {
+      "@language": "en",
+      "@value": "vocalists"
     }
   ],
   "license": {
@@ -164,7 +169,7 @@
       "description": [
         {
           "@language": "nl",
-          "@value": "Deze data is gepubliceerd ten behoeve van de webcatalogus op muziekschatten.nl en maakt het mogelijk analoge en gedigitaliseerde muziekmaterialen te vinden en te gebruiken. Deze wordt wekelijks ververst en verrijkt."
+          "@value": "SPARQL endpoint"
         },
         {
           "@language": "en",
@@ -186,10 +191,7 @@
         "@value": "2017-12-31",
         "@type": "Date"
       },
-      "inLanguage": [
-        "nl-NL",
-        "en-US"
-      ],
+      "inLanguage": "nl",
       "usageInfo": {
         "@id": "https://www.w3.org/TR/sparql11-protocol/"
       },

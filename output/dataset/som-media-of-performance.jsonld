@@ -3,24 +3,30 @@
     "@vocab": "https://schema.org/"
   },
   "@type": "Dataset",
-  "@id": "https://data.podiumkunst.net/dataset/som-dutch-classical-works",
-  "identifier": "https://data.podiumkunst.net/dataset/som-dutch-classical-works",
+  "@id": "https://lod.podiumkunst.net/dataset/som-media-of-performance",
+  "identifier": "https://lod.podiumkunst.net/dataset/som-media-of-performance",
   "name": [
     {
       "@language": "en",
-      "@value": "Dutch classical compositions"
+      "@value": "Medium of performance"
     },
     {
       "@language": "nl",
-      "@value": "Nederlandse klassieke-muziekwerken"
+      "@value": "Uitvoeringsmedia"
     }
   ],
-  "description": {
-    "@language": "nl",
-    "@value": "Deze dataset is het product van een pilot voor het creëren van Werk- en Expressie-entiteiten op het gebied van de Nederlandse klassieke muziek. Het is een eerste aanzet om te komen tot een terminologiebron voor Nederlandse composities – ook in het niet-klassieke genre - ten behoeve van de eenduidige identificatie en informatievoorziening. Vooralsnog bevat deze uitsluitend entiteiten gecreëerd uit de beschrijvingen van bladmuziekitems binnen de omroepbladmuziekcollectie van de Stichting Omroep Muziek. De uri’s zijn bedoeld om duurzaam te verwijzen naar deze entiteiten."
-  },
+  "description": [
+    {
+      "@language": "en",
+      "@value": "Linked Open Data hierarchically structured, multilingual terminology resource for the unambiguous identification of mediums of performance prescribed and/or used in the performing arts. This includes voices, instruments and compositions of instrumental and vocal ensembles. This source provides a solid basis for searching for repertoire based on the instrumentation (both vocal and instrumental) of a piece of music."
+    },
+    {
+      "@language": "nl",
+      "@value": "Linked Open Data hiërarchisch gestructureerde, meertalige terminologiebron voor de eenduidige identificatie van middelen die worden voorgeschreven en/of gebruikt bij uitvoeringen in de podiumkunsten. Denk hierbij aan (zang)stemmen, instrumenten en instrumentale en vocale ensemblesamenstellingen. Deze bron biedt een degelijke basis voor het zoeken van repertoire op basis van de bezetting van een muziekstuk."
+    }
+  ],
   "dateCreated": {
-    "@value": "2024-01-01",
+    "@value": "2022-01-01",
     "@type": "Date"
   },
   "dateModified": {
@@ -28,21 +34,26 @@
     "@type": "Date"
   },
   "datePublished": {
-    "@value": "2024-12-31",
+    "@value": "2022-12-31",
     "@type": "Date"
   },
   "inLanguage": [
-    "nl-NL",
-    "en-US"
+    "nl",
+    "en",
+    "de",
+    "fr",
+    "es",
+    "it",
+    "sk"
   ],
   "version": "1.0",
   "includedInDataCatalog": {
-    "@id": "https://data.podiumkunst.net/datacatalog/pknet"
+    "@id": "https://lod.podiumkunst.net/datacatalog/pknet"
   },
   "keywords": [
     {
       "@language": "nl",
-      "@value": "composities"
+      "@value": "uitvoeringsmedia"
     },
     {
       "@language": "nl",
@@ -53,12 +64,32 @@
       "@value": "componisten"
     },
     {
+      "@language": "nl",
+      "@value": "ensemblesamenstellingen"
+    },
+    {
+      "@language": "nl",
+      "@value": "instrumenten"
+    },
+    {
+      "@language": "nl",
+      "@value": "zangstemmen"
+    },
+    {
       "@language": "en",
-      "@value": "music compositions"
+      "@value": "media of performance"
+    },
+    {
+      "@language": "en",
+      "@value": "voices"
+    },
+    {
+      "@language": "en",
+      "@value": "instruments"
     }
   ],
   "about": {
-    "@id": "http://www.wikidata.org/entity/Q9730"
+    "@id": "http://www.wikidata.org/entity/Q617028"
   },
   "license": {
     "@id": "https://creativecommons.org/licenses/by/4.0/"
@@ -108,7 +139,7 @@
         "@id": "https://data.muziekschatten.nl/sparql"
       },
       "dateCreated": {
-        "@value": "2024-01-01",
+        "@value": "2022-01-01",
         "@type": "Date"
       },
       "dateModified": {
@@ -116,21 +147,23 @@
         "@type": "Date"
       },
       "datePublished": {
-        "@value": "2024-12-31",
+        "@value": "2022-12-31",
         "@type": "Date"
       },
       "inLanguage": [
-        "nl-NL",
-        "en-US"
+        "nl",
+        "en",
+        "de",
+        "fr",
+        "es",
+        "it",
+        "sk"
       ],
       "usageInfo": {
         "@id": "https://www.w3.org/TR/sparql11-protocol/"
       },
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
-      },
-      "mainEntityOfPage": {
-        "@id": "https://www.podiumkunst.net/nieuws/muziekschatten-publiceert-ruim-20-000-klassieke-muziek-werken-van-nederlandse-bodem/"
       }
     }
   ]

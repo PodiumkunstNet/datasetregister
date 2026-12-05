@@ -1,6 +1,43 @@
 @prefix schema: <https://schema.org/> .
 
-<https://data.podiumkunst.net/dataset/som-dutch-classical-works> a schema:Dataset ;
+<https://lod.podiumkunst.net/dataset/pknet-music-thesaurus> a schema:Dataset ;
+    schema:about <http://www.wikidata.org/entity/Q862597> ;
+    schema:creator <https://podiumkunst.net> ;
+    schema:dateCreated "2026-11-01"^^schema:Date ;
+    schema:dateModified "2026-11-01"^^schema:Date ;
+    schema:datePublished "2026-11-01"^^schema:Date ;
+    schema:description "Linked Open Data Terminology resource for the unambiguous identification of musical forms, styles and genres."@en,
+        "Linked Open Data Terminologiebron ten behoeve van eenduidige identificatie van vormen, stijlen en genres binnen het domein van de muziek."@nl ;
+    schema:distribution [ a schema:DataDownload ;
+            schema:contentUrl <https://lod.podiumkunst.net/sparql/som> ;
+            schema:dateCreated "2026-11-01"^^schema:Date ;
+            schema:dateModified "2026-11-01"^^schema:Date ;
+            schema:datePublished "2026-11-01"^^schema:Date ;
+            schema:description "SPARQL endpoint"@nl ;
+            schema:inLanguage "en-US",
+                "nl-NL" ;
+            schema:license <https://creativecommons.org/licenses/by/4.0/> ;
+            schema:name "SPARQL-endpoint"@nl ;
+            schema:usageInfo <https://www.w3.org/TR/sparql11-protocol/> ] ;
+    schema:identifier "https://lod.podiumkunst.net/dataset/pknet-music-thesaurus" ;
+    schema:inLanguage "en-US",
+        "nl-NL" ;
+    schema:includedInDataCatalog <https://lod.podiumkunst.net/datacatalog/pknet> ;
+    schema:keywords "musical forms"@en,
+        "musical genres"@en,
+        "musical styles"@en,
+        "muziekgenres"@nl,
+        "muziekstijlen"@nl,
+        "muzikale vormen"@nl ;
+    schema:license <https://creativecommons.org/licenses/by/4.0/> ;
+    schema:name "Music thesaurus"@en,
+        "Muziekthesaurus"@nl ;
+    schema:publisher <https://podiumkunst.net> ;
+    schema:spatialCoverage <https://www.geonames.org/2750405> ;
+    schema:temporalCoverage "1900/.." ;
+    schema:version "1.0" .
+
+<https://lod.podiumkunst.net/dataset/som-dutch-classical-works> a schema:Dataset ;
     schema:about <http://www.wikidata.org/entity/Q9730> ;
     schema:creator <https://podiumkunst.net> ;
     schema:dateCreated "2024-01-01"^^schema:Date ;
@@ -19,10 +56,10 @@
             schema:mainEntityOfPage <https://www.podiumkunst.net/nieuws/muziekschatten-publiceert-ruim-20-000-klassieke-muziek-werken-van-nederlandse-bodem/> ;
             schema:name "SPARQL-endpoint"@nl ;
             schema:usageInfo <https://www.w3.org/TR/sparql11-protocol/> ] ;
-    schema:identifier "https://data.podiumkunst.net/dataset/som-dutch-classical-works" ;
+    schema:identifier "https://lod.podiumkunst.net/dataset/som-dutch-classical-works" ;
     schema:inLanguage "en-US",
         "nl-NL" ;
-    schema:includedInDataCatalog <https://data.podiumkunst.net/datacatalog/pknet> ;
+    schema:includedInDataCatalog <https://lod.podiumkunst.net/datacatalog/pknet> ;
     schema:keywords "music compositions"@en,
         "componisten"@nl,
         "composities"@nl,
@@ -35,7 +72,7 @@
     schema:temporalCoverage "1900/.." ;
     schema:version "1.0" .
 
-<https://data.podiumkunst.net/dataset/som-media-of-performance> a schema:Dataset ;
+<https://lod.podiumkunst.net/dataset/som-media-of-performance> a schema:Dataset ;
     schema:about <http://www.wikidata.org/entity/Q617028> ;
     schema:creator <https://podiumkunst.net> ;
     schema:dateCreated "2022-01-01"^^schema:Date ;
@@ -49,15 +86,25 @@
             schema:dateModified "2026-03-12"^^schema:Date ;
             schema:datePublished "2022-12-31"^^schema:Date ;
             schema:description "SPARQL endpoint"@nl ;
-            schema:inLanguage "en-US",
-                "nl-NL" ;
+            schema:inLanguage "de",
+                "en",
+                "es",
+                "fr",
+                "it",
+                "nl",
+                "sk" ;
             schema:license <https://creativecommons.org/licenses/by/4.0/> ;
             schema:name "SPARQL-endpoint"@nl ;
             schema:usageInfo <https://www.w3.org/TR/sparql11-protocol/> ] ;
-    schema:identifier "https://data.podiumkunst.net/dataset/som-media-of-performance" ;
-    schema:inLanguage "en-US",
-        "nl-NL" ;
-    schema:includedInDataCatalog <https://data.podiumkunst.net/datacatalog/pknet> ;
+    schema:identifier "https://lod.podiumkunst.net/dataset/som-media-of-performance" ;
+    schema:inLanguage "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "nl",
+        "sk" ;
+    schema:includedInDataCatalog <https://lod.podiumkunst.net/datacatalog/pknet> ;
     schema:keywords "instruments"@en,
         "media of performance"@en,
         "voices"@en,
@@ -75,9 +122,10 @@
     schema:temporalCoverage "1900/.." ;
     schema:version "1.0" .
 
-<https://data.podiumkunst.net/datacatalog/pknet> a schema:DataCatalog ;
-    schema:dataset <https://data.podiumkunst.net/dataset/som-dutch-classical-works>,
-        <https://data.podiumkunst.net/dataset/som-media-of-performance> ;
+<https://lod.podiumkunst.net/datacatalog/pknet> a schema:DataCatalog ;
+    schema:dataset <https://lod.podiumkunst.net/dataset/pknet-music-thesaurus>,
+        <https://lod.podiumkunst.net/dataset/som-dutch-classical-works>,
+        <https://lod.podiumkunst.net/dataset/som-media-of-performance> ;
     schema:description "All open datasets on the performing arts in the Netherlands, published by Podiumkunst.net."@en,
         "Alle open datasets over de podiumkunsten, gemaakt of gepubliceerd door podiumkunst.net."@nl ;
     schema:name "Open Data collection of Podiumkunst.net"@en,

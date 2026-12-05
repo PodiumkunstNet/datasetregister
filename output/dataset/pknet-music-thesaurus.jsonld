@@ -1,0 +1,148 @@
+{
+  "@context": {
+    "@vocab": "https://schema.org/"
+  },
+  "@type": "Dataset",
+  "@id": "https://lod.podiumkunst.net/dataset/pknet-music-thesaurus",
+  "identifier": "https://lod.podiumkunst.net/dataset/pknet-music-thesaurus",
+  "name": [
+    {
+      "@language": "en",
+      "@value": "Music thesaurus"
+    },
+    {
+      "@language": "nl",
+      "@value": "Muziekthesaurus"
+    }
+  ],
+  "description": [
+    {
+      "@language": "en",
+      "@value": "Linked Open Data Terminology resource for the unambiguous identification of musical forms, styles and genres."
+    },
+    {
+      "@language": "nl",
+      "@value": "Linked Open Data Terminologiebron ten behoeve van eenduidige identificatie van vormen, stijlen en genres binnen het domein van de muziek."
+    }
+  ],
+  "dateCreated": {
+    "@value": "2026-11-01",
+    "@type": "Date"
+  },
+  "dateModified": {
+    "@value": "2026-11-01",
+    "@type": "Date"
+  },
+  "datePublished": {
+    "@value": "2026-11-01",
+    "@type": "Date"
+  },
+  "inLanguage": [
+    "nl-NL",
+    "en-US"
+  ],
+  "version": "1.0",
+  "includedInDataCatalog": {
+    "@id": "https://lod.podiumkunst.net/datacatalog/pknet"
+  },
+  "keywords": [
+    {
+      "@language": "nl",
+      "@value": "muzikale vormen"
+    },
+    {
+      "@language": "nl",
+      "@value": "muziekstijlen"
+    },
+    {
+      "@language": "nl",
+      "@value": "muziekgenres"
+    },
+    {
+      "@language": "en",
+      "@value": "musical forms"
+    },
+    {
+      "@language": "en",
+      "@value": "musical genres"
+    },
+    {
+      "@language": "en",
+      "@value": "musical styles"
+    }
+  ],
+  "about": {
+    "@id": "http://www.wikidata.org/entity/Q862597"
+  },
+  "license": {
+    "@id": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "spatialCoverage": {
+    "@id": "https://www.geonames.org/2750405"
+  },
+  "temporalCoverage": "1900/..",
+  "creator": {
+    "@id": "https://podiumkunst.net"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://podiumkunst.net",
+    "name": [
+      {
+        "@language": "nl",
+        "@value": "Podiumkunst.net"
+      },
+      {
+        "@language": "en",
+        "@value": "Podiumkunst.net"
+      }
+    ],
+    "identifier": "NL-podiumkunstnet",
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "name": {
+        "@language": "nl",
+        "@value": "Petra Dreiskämper"
+      },
+      "email": "data@podiumkunst.net"
+    }
+  },
+  "distribution": [
+    {
+      "@type": "DataDownload",
+      "name": {
+        "@language": "nl",
+        "@value": "SPARQL-endpoint"
+      },
+      "description": {
+        "@language": "nl",
+        "@value": "SPARQL endpoint"
+      },
+      "contentUrl": {
+        "@id": "https://lod.podiumkunst.net/sparql/som"
+      },
+      "dateCreated": {
+        "@value": "2026-11-01",
+        "@type": "Date"
+      },
+      "dateModified": {
+        "@value": "2026-11-01",
+        "@type": "Date"
+      },
+      "datePublished": {
+        "@value": "2026-11-01",
+        "@type": "Date"
+      },
+      "inLanguage": [
+        "nl-NL",
+        "en-US"
+      ],
+      "usageInfo": {
+        "@id": "https://www.w3.org/TR/sparql11-protocol/"
+      },
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    }
+  ]
+}

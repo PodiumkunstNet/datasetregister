@@ -18,7 +18,7 @@ email = "muziekschatten@omroepmuziek.nl"
 
 # The data catalog with all datasets below, published by the organisation.
 [catalog]
-id = "https://data.podiumkunst.net/datacatalog/som"
+id = "https://lod.podiumkunst.net/datacatalog/som"
 name.nl = "Open Data collectie van de Stichting Omroep Muziek"
 name.en = "Open Data collection of Stichting Omroep Muziek"
 description.nl = "Alle open datasets gemaakt of gepubliceerd door de Stichting Omroep Muziek."
@@ -33,7 +33,7 @@ spatial_coverage = "https://www.geonames.org/2750405"
 
 [[datasets]]
 slug = "som-dutch-sheet-music"
-id = "https://data.podiumkunst.net/dataset/som-dutch-sheet-music"
+id = "https://lod.podiumkunst.net/dataset/som-dutch-sheet-music"
 name.en = "Sheet music treasures"
 name.nl = "Muziekschatten DataSpace"
 description.en = "Linked Open dataset on the sheet music contained in the collection of the Stichting Omroep Muziek and music-related persons and ensembles. This includes structured bibliographic descriptions of both published (ruleset: ISBD-PM) and unpublished, handwritten musical materials in various styles, genres and performance media. The unpublished category concerns music manuscripts that were written/arranged especially for the radio and television ensembles in the period from 1925 to the present day. Related names have been and will be standardised and published as such."
@@ -56,7 +56,7 @@ main_entity_of_page = "https://www.muziekschatten.nl/page/344/over"
 
 [[datasets]]
 slug = "som-persons-in-music"
-id = "https://data.podiumkunst.net/dataset/som-persons-in-music"
+id = "https://lod.podiumkunst.net/dataset/som-persons-in-music"
 name.en = "People in music"
 name.nl = "Muziekpersonen"
 description.en = "Linked Open Data Terminology resource for the unambiguous identification of persons in the music domain. Contains richly metadated personal entities that have a relationship with the sheet music collection of the Stichting Omroep Muziek. This includes composers, arrangers, lyricists, songwriters and performing artists."
@@ -79,7 +79,7 @@ main_entity_of_page = "https://www.muziekschatten.nl/page/344/over"
 
 [[datasets]]
 slug = "som-broadcasting-ensembles"
-id = "https://data.podiumkunst.net/dataset/som-broadcasting-ensembles"
+id = "https://lod.podiumkunst.net/dataset/som-broadcasting-ensembles"
 name.en = "Broadcasting ensembles"
 name.nl = "Omroepensembles"
 description.en = "Linked Open Data Terminology resource for the unambiguous identification of persons in the music domain. Contains richly metadated personal entities that have a relationship with the sheet music collection of the Stichting Omroep Muziek. This includes bigbands, light orchestras, chamber ensembles, combo's, vocal ensembles all having performed on Dutch radio and television (tv)."

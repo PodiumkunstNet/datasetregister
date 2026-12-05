@@ -1,6 +1,6 @@
 @prefix schema: <https://schema.org/> .
 
-<https://data.podiumkunst.net/dataset/som-persons-in-music> a schema:Dataset ;
+<https://lod.podiumkunst.net/dataset/som-persons-in-music> a schema:Dataset ;
     schema:creator <https://www.omroepmuziek.nl> ;
     schema:dateCreated "2017-01-01"^^schema:Date ;
     schema:dateModified "2026-03-12"^^schema:Date ;
@@ -14,26 +14,30 @@
             schema:datePublished "2017-12-31"^^schema:Date ;
             schema:description "SPARQL endpoint"@en,
                 "SPARQL endpoint"@nl ;
-            schema:inLanguage "en-US",
-                "nl-NL" ;
+            schema:inLanguage "nl" ;
             schema:license <https://creativecommons.org/licenses/by/4.0/> ;
             schema:mainEntityOfPage <https://www.muziekschatten.nl/page/344/over> ;
             schema:name "SPARQL-endpoint"@en,
                 "SPARQL-endpoint"@nl ;
             schema:usageInfo <https://www.w3.org/TR/sparql11-protocol/> ] ;
-    schema:identifier "https://data.podiumkunst.net/dataset/som-persons-in-music" ;
-    schema:inLanguage "en-US",
-        "nl-NL" ;
-    schema:includedInDataCatalog <https://data.podiumkunst.net/datacatalog/som> ;
+    schema:identifier "https://lod.podiumkunst.net/dataset/som-persons-in-music" ;
+    schema:inLanguage "nl" ;
+    schema:includedInDataCatalog <https://lod.podiumkunst.net/datacatalog/som> ;
     schema:keywords "arrangers"@en,
         "composers"@en,
+        "lyricists"@en,
         "music"@en,
         "musicians"@en,
+        "songwriters"@en,
+        "vocalists"@en,
         "arrangeurs"@nl,
         "componisten"@nl,
+        "liedjesschrijvers"@nl,
         "musici"@nl,
         "muziek"@nl,
-        "muzikanten"@nl ;
+        "muzikanten"@nl,
+        "tekstdichters"@nl,
+        "vocalisten"@nl ;
     schema:license <https://creativecommons.org/licenses/by/4.0/> ;
     schema:name "People in music"@en,
         "Muziekpersonen"@nl ;

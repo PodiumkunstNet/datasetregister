@@ -1,7 +1,10 @@
 """
 Creates dataset descriptions and a data catalog per organisation from
-organisations/<org>/datasets.toml, writes them to output/<org>/ as .jsonld and
-.ttl, and validates them against the NDE profile.
+organisations/<org>/datasets.toml, writes them as .jsonld and .ttl, and
+validates them against the NDE profile.
+
+output/ has the same layout as the site on lod.podiumkunst.net, so it can be
+delivered as it is: output/dataset/<slug>.* and output/datacatalog/<org>.*.
 
     uv run datasets.py build                    # all organisations
     uv run datasets.py build som pknet          # only these organisations
@@ -32,6 +35,11 @@ from rdflib.util import guess_format
 ROOT = Path(__file__).parent
 ORGANISATIONS_DIR = ROOT / "organisations"
 OUTPUT_DIR = ROOT / "output"
+DATASET_DIR = OUTPUT_DIR / "dataset"          # served as /dataset/<slug>
+CATALOG_DIR = OUTPUT_DIR / "datacatalog"      # served as /datacatalog/<org>
+OUTPUT_SUFFIXES = (".jsonld", ".ttl")
+# The IRIs are served from the files in output/, so they must match the file names.
+IRI_BASE = "https://lod.podiumkunst.net"
 PROFILE_PATH = ROOT / "profile" / "nde-dataset-register.ttl"
 API_URL = "https://datasetregister.netwerkdigitaalerfgoed.nl/api"
 PROFILE_URL = API_URL + "/shacl"  # The shapes the live register validates with.
@@ -77,6 +85,11 @@ def lang_text(value):
 
 
 def iri(value):
+    for item in _as_list(value):
+        # A relative value ("onbekend") would be resolved against the local
+        # file path and published as file:///... .
+        if not urllib.parse.urlsplit(item).scheme:
+            raise ValueError(f"{item!r} is not a full URL (https://...)")
     return _one_or_many([{"@id": item} for item in _as_list(value)])
 
 
@@ -88,11 +101,15 @@ def schema_date(value):
 
 def _map_fields(source: dict, fields: list[tuple]) -> dict:
     """Omits absent fields, so that missing ones are reported by the profile."""
-    return {
-        prop: convert(source[key])
-        for key, prop, convert in fields
-        if key in source
-    }
+    mapped = {}
+    for key, prop, convert in fields:
+        if key in source:
+            try:
+                mapped[prop] = convert(source[key])
+            except ValueError as error:
+                where = source.get("slug") or source.get("id") or ""
+                sys.exit(f"{key} of {where}: {error}" if where else f"{key}: {error}")
+    return mapped
 
 
 ORGANISATION_FIELDS = [
@@ -160,9 +177,11 @@ def build_organisation(organisation: dict) -> dict:
 
 def build_distribution(distribution: dict, dataset: dict) -> dict:
     inherited = {k: dataset[k] for k in INHERITED_BY_DISTRIBUTION if k in dataset}
+    # The slug is not mapped; it only names the dataset in error messages.
+    source = inherited | distribution | {"slug": f"a distribution of {dataset.get('slug')}"}
     return {
         "@type": "DataDownload",
-        **_map_fields(inherited | distribution, DISTRIBUTION_FIELDS),
+        **_map_fields(source, DISTRIBUTION_FIELDS),
     }
 
 
@@ -221,30 +240,77 @@ def write_jsonld(path: Path, data: dict) -> Path:
     return path
 
 
-def write_organisation(config_path: Path) -> list[Path]:
+def load_config(config_path: Path) -> dict:
     with open(config_path, "rb") as f:
-        config = tomllib.load(f)
+        return tomllib.load(f)
 
+
+def write_organisation(config_path: Path) -> list[Path]:
+    config = load_config(config_path)
     organisation = config["organisation"]
     catalog = config.get("catalog")
     catalog_id = catalog["id"] if catalog else None
-    output_dir = OUTPUT_DIR / config_path.parent.name
-    output_dir.mkdir(parents=True, exist_ok=True)
+    DATASET_DIR.mkdir(parents=True, exist_ok=True)
+    CATALOG_DIR.mkdir(parents=True, exist_ok=True)
 
     written, descriptions = [], []
     for dataset in config.get("datasets", []):
         dataset = config.get("defaults", {}) | dataset
         description = build_description(organisation, dataset, catalog_id)
         descriptions.append(description)
-        written.append(write_jsonld(output_dir / f"{dataset['slug']}.jsonld", description))
+        written.append(write_jsonld(DATASET_DIR / f"{dataset['slug']}.jsonld", description))
 
     if catalog:
         written.append(write_jsonld(
-            output_dir / "datacatalog.jsonld",
+            CATALOG_DIR / f"{config_path.parent.name}.jsonld",
             build_catalog(organisation, catalog, descriptions),
         ))
 
     return written
+
+
+def check_configs(configs: list[Path]):
+    """Stops if an id doesn't match where its files are served from
+    (IRI_BASE/dataset/<slug>, IRI_BASE/datacatalog/<org>), or if two datasets
+    share a slug, so that in output/dataset/ one would overwrite the other.
+    Checks all organisations, also when building one."""
+    problems, seen = [], {}
+    for config_path in configs:
+        org = config_path.parent.name
+        config = load_config(config_path)
+        catalog = config.get("catalog")
+        if catalog and catalog["id"] != f"{IRI_BASE}/datacatalog/{org}":
+            problems.append(f"{org}: [catalog] id must be {IRI_BASE}/datacatalog/{org},"
+                            f" not {catalog['id']}")
+        for dataset in config.get("datasets", []):
+            slug = dataset["slug"]
+            if slug in seen:
+                problems.append(f"Slug {slug!r} is used by both {seen[slug]} and {org}")
+            seen[slug] = org
+            if dataset.get("id") != f"{IRI_BASE}/dataset/{slug}":
+                problems.append(f"{org}: id of {slug} must be {IRI_BASE}/dataset/{slug},"
+                                f" not {dataset.get('id')}")
+    if problems:
+        sys.exit("\n".join(problems))
+
+
+def prune_output(configs: list[Path]):
+    """Removes the output files of datasets and catalogs that are in no
+    datasets.toml any more, so they are not published with the rest."""
+    slugs, orgs = set(), set()
+    for config_path in configs:
+        config = load_config(config_path)
+        slugs |= {dataset["slug"] for dataset in config.get("datasets", [])}
+        if config.get("catalog"):
+            orgs.add(config_path.parent.name)
+
+    for directory, keep in ((DATASET_DIR, slugs), (CATALOG_DIR, orgs)):
+        if not directory.exists():
+            continue
+        for path in sorted(directory.iterdir()):
+            if path.stem not in keep or path.suffix not in OUTPUT_SUFFIXES:
+                print(f"Removing {path.relative_to(ROOT)}: not in any datasets.toml")
+                path.unlink()
 
 
 def load_profile() -> Graph:
@@ -388,7 +454,7 @@ def refresh_profile():
     print(f"Updated {PROFILE_PATH.relative_to(ROOT)}")
 
 
-def organisation_configs(names: list[str]) -> list[Path]:
+def organisation_configs(names: list[str], quiet: bool = False) -> list[Path]:
     if names:
         configs = [ORGANISATIONS_DIR / name / "datasets.toml" for name in names]
         missing = [str(path.relative_to(ROOT)) for path in configs if not path.exists()]
@@ -401,7 +467,7 @@ def organisation_configs(names: list[str]) -> list[Path]:
         config = directory / "datasets.toml"
         if config.exists():
             configs.append(config)
-        else:
+        elif not quiet:
             print(f"Skipping {directory.name}: no datasets.toml")
     return configs
 
@@ -454,11 +520,14 @@ def main():
             sys.exit(f"URLs can only be validated with --online: {', '.join(urls)}")
         paths = [Path(f).resolve() for f in args.files]
     else:
+        all_configs = organisation_configs([], quiet=True)
+        check_configs(all_configs)
         paths = [
             path
             for config in organisation_configs(args.organisations)
             for path in write_organisation(config)
         ]
+        prune_output(all_configs)
 
     profile = load_profile()
     violations = sum(validate(path, profile) for path in paths)

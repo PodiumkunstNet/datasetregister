@@ -17,10 +17,10 @@ Installeer [`uv`](https://docs.astral.sh/uv/) en doe eenmalig een `uv sync` in d
 | `uv run datasets.py register --update` | Registreert ook catalogi die al geregistreerd zijn opnieuw, zodat het register ze meteen opnieuw ophaalt |
 | `uv run datasets.py refresh-profile` | Downloadt het NDE-profiel dat het register zelf gebruikt |
 
-De gemaakte beschrijvingen komen in `output/<organisatie>/` te staan.
+De gemaakte beschrijvingen komen in `output/` te staan. Een slug moet uniek zijn over alle organisaties heen; de build controleert dat. Bestanden van datasets of catalogi die in geen enkele `datasets.toml` meer staan, worden na de build verwijderd, zodat ze niet mee gepubliceerd worden.
+Velden met een URL (zoals `content_url`, `usage_info`, `license`, `about`) moeten een volledige URL zijn (`https://...`); anders stopt de build.
 
 **Let op:** voor publicatie moet elke datacatalogus én dataset altijd zowel een Turtle (`.ttl`) als JSON-LD (`.jsonld`) versie hebben.
-`lod.podiumkunst.net` serveert de IRI's als statische bestanden en kiest het formaat op basis van de `Accept`-header. 
 
 ### Een organisatie of dataset toevoegen
 
@@ -36,6 +36,9 @@ Het bestaat uit:
 Teksten schrijf je per taal als `name.nl = "..."` en `name.en = "..."`. Is een tekst in beide talen gelijk, dan schrijf je die één keer als `name = "..."` en krijgt hij zowel de taal nl als en. Dit geldt voor namen, beschrijvingen, trefwoorden, genres en de url van de organisatie. 
 Distributies nemen `license`, `in_language` en de datums over van hun dataset, tenzij ze een eigen waarde hebben. 
 Zonder `date_modified` wordt de datum van vandaag gebruikt.
+
+De `id` van een catalogus is altijd `https://lod.podiumkunst.net/datacatalog/<organisatie>` (de naam van de map in `organisations/`), en die van een dataset `https://lod.podiumkunst.net/dataset/<slug>`.
+`lod.podiumkunst.net` serveert de IRI's uit de bestanden in `output/`, dus de IRI moet bij de bestandsnaam passen; de build stopt als dat niet zo is.
 
 ### Validatie
 
