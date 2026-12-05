@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ title }} – Podiumkunst.net</title>
+    {% if summary %}
+    <meta name="description" content="{{ summary }}">
+    {% endif %}
+    {% if iri %}
+    <link rel="canonical" href="{{ iri }}">
+    <link rel="alternate" type="text/turtle" href="{{ path }}?format=turtle">
+    <link rel="alternate" type="application/ld+json" href="{{ path }}?format=jsonld">
+    {% endif %}
+    <link rel="stylesheet" href="/datasets/assets/style.css">
+    {% if jsonld %}
+    <script type="application/ld+json">
+{{ jsonld|safe }}
+    </script>
+    {% endif %}
+</head>
+<body>
+<header class="site-header">
+    <div class="container">
+        <a href="https://www.podiumkunst.net"><img src="/datasets/assets/podiumkunst-net-logo.png" alt="Podiumkunst.net"></a>
+        <nav><a href="/datasets">Datasets</a></nav>
+    </div>
+</header>
+<main>
+    <div class="container">
+{% block content %}{% endblock %}
+    </div>
+</main>
+<footer class="site-footer">
+    <div class="container">
+        <span>© Podiumkunst.net</span>
+        <span>Vragen? Mail naar <a href="mailto:data@podiumkunst.net">data@podiumkunst.net</a></span>
+    </div>
+</footer>
+</body>
+</html>

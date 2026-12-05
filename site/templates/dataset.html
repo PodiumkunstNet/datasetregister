@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% import "macros.html" as m %}
+{% block content %}
+<div class="title-row">
+    <div>
+        {% if catalog %}<div class="meta"><a href="{{ catalog.href }}">{{ catalog.text }}</a></div>{% endif %}
+        <h1>{{ title }}</h1>
+    </div>
+    {{ m.formats(path) }}
+</div>
+<div class="divider"></div>
+{{ m.fields(rows) }}
+
+<h2>Uitgever</h2>
+{{ m.fields(organisation) }}
+
+{% if distributions %}
+<h2>Distributies</h2>
+{% for distribution in distributions %}{{ m.fields(distribution) }}{% endfor %}
+{% endif %}
+{% endblock %}

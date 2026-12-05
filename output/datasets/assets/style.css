@@ -1,0 +1,98 @@
+/* Dataset pages on lod.podiumkunst.net, in the style of podiumkunst.net. No framework. */
+
+@font-face {
+    font-family: 'PKFont';
+    src: url('euclidtriangle-medium.otf') format('opentype');
+    font-weight: 400;
+    font-style: normal;
+}
+
+:root {
+    --accent: #f26522;
+    --muted: #666;
+    --line: #e5e5e5;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'Inter', Arial, Helvetica, sans-serif;
+    letter-spacing: -0.01em;
+    line-height: 1.5;
+    color: #000;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: 0.15em; }
+a:hover { color: var(--accent); }
+
+h1, h2, h3 {
+    font-family: 'PKFont', Arial, Helvetica, sans-serif;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+}
+h1 { font-size: 2rem; margin: 0; }
+h2 { font-size: 1.5rem; color: var(--accent); margin: 3rem 0 1rem; }
+h3 { font-size: 1.2rem; margin: 0 0 0.25rem; }
+
+code { font-size: 0.9em; word-break: break-all; }
+
+.container { width: 100%; max-width: 760px; margin: 0 auto; padding: 0 1rem; }
+
+/* Header */
+.site-header { border-bottom: 1px solid var(--line); padding: 1rem 0; }
+.site-header .container { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.site-header img { height: 60px; width: auto; display: block; }
+.site-header nav a { text-decoration: none; }
+
+main { flex: 1; padding: 3rem 0; }
+
+/* Title row with format links */
+.title-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+.meta { font-size: 0.9rem; color: var(--muted); margin-bottom: 0.25rem; }
+.formats { flex-shrink: 0; padding-top: 0.5rem; }
+.formats a, .badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    padding: 0.2em 0.6em;
+    border-radius: 0.3em;
+    margin: 0 0.25em 0.25em 0;
+}
+.formats a { background: #6c757d; color: #fff; text-decoration: none; }
+.formats a:hover { background: var(--accent); }
+.badge { border: 1px solid var(--line); }
+
+.divider { border-top: 2px solid var(--accent); width: 60px; margin: 1rem 0; }
+
+.intro { line-height: 1.7; }
+
+/* Fields: label left, value right; stacked on small screens */
+dl.fields {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 0.5rem 1rem;
+    margin: 1.5rem 0;
+}
+dl.fields dt { color: var(--muted); }
+dl.fields dd { margin: 0; overflow-wrap: anywhere; }
+dl.fields + dl.fields { border-top: 1px solid var(--line); padding-top: 1rem; }
+@media (max-width: 576px) {
+    dl.fields { grid-template-columns: 1fr; gap: 0 0; }
+    dl.fields dd { margin-bottom: 0.75rem; }
+}
+
+/* Lists of datasets */
+.item { border-bottom: 1px solid var(--line); padding-bottom: 1rem; margin-bottom: 1.5rem; }
+.item p { margin: 0.25rem 0; }
+.item small { color: var(--muted); }
+
+/* Footer */
+.site-footer { background: var(--accent); color: #fff; padding: 2rem 0; font-size: 0.9rem; }
+.site-footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
+.site-footer a { color: #fff; text-decoration: none; }
+.site-footer a:hover { text-decoration: underline; }

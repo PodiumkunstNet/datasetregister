@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% import "macros.html" as m %}
+{% block content %}
+<div class="title-row">
+    <div>
+        <div class="meta"><a href="/datasets">Datacatalogus</a></div>
+        <h1>{{ title }}</h1>
+    </div>
+    {{ m.formats(path) }}
+</div>
+<div class="divider"></div>
+{{ m.fields(rows) }}
+
+<h2>Uitgever</h2>
+{{ m.fields(organisation) }}
+
+<h2>Datasets</h2>
+{% for dataset in datasets %}{{ m.item(dataset) }}{% endfor %}
+{% endblock %}

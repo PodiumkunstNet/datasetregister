@@ -1,0 +1,41 @@
+{# A value: a link, a code, a label (badge) or plain text #}
+{% macro value(v, style) -%}
+{% if style == "badges" %}<span class="badge">{{ v.text }}</span>
+{%- elif v.href %}<a href="{{ v.href }}">{{ v.text }}</a>
+{%- elif style == "code" %}<code>{{ v.text }}</code>
+{%- else %}{{ v.text }}{% endif %}
+{%- endmacro %}
+
+{# Rows of label → values #}
+{% macro fields(rows) %}
+<dl class="fields">
+    {% for row in rows %}
+    <dt>{{ row.label }}</dt>
+    <dd>{% for v in row["values"] %}{{ value(v, row.style) }}{% if not loop.last and row.style != "badges" %}, {% endif %}{% endfor %}</dd>
+    {% endfor %}
+</dl>
+{% endmacro %}
+
+{# Links to the RDF versions of a page #}
+{% macro formats(path) %}
+<div class="formats">
+    <a href="{{ path }}?format=turtle">Turtle</a>
+    <a href="{{ path }}?format=jsonld">JSON-LD</a>
+</div>
+{% endmacro %}
+
+{# A dataset in a list; with all its details folded away, if given #}
+{% macro item(d) %}
+<div class="item">
+    <h3><a href="{{ d.path }}">{{ d.title }}</a></h3>
+    {% if d.summary %}<p>{{ d.summary }}</p>{% endif %}
+    <small><a href="{{ d.path }}?format=turtle">Turtle</a> · <a href="{{ d.path }}?format=jsonld">JSON-LD</a></small>
+    {% if d.rows %}
+    <details>
+        <summary>Alle gegevens</summary>
+        {{ fields(d.rows) }}
+        {% for distribution in d.distributions %}{{ fields(distribution) }}{% endfor %}
+    </details>
+    {% endif %}
+</div>
+{% endmacro %}

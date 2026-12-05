@@ -22,6 +22,17 @@ Velden met een URL (zoals `content_url`, `usage_info`, `license`, `about`) moete
 
 **Let op:** voor publicatie moet elke datacatalogus én dataset altijd zowel een Turtle (`.ttl`) als JSON-LD (`.jsonld`) versie hebben.
 
+### HTML-pagina's
+
+De build maakt naast elke `.jsonld` ook een `.html`-pagina, en de overzichtspagina `output/datasets/index.html` (op de site: `/datasets`) met alle catalogi.
+De pagina's worden gemaakt uit dezelfde JSON-LD als de bestanden, dus ze tonen altijd precies wat er in de RDF staat (zo vraagt NDE het), en de JSON-LD zit er ook in voor Google Dataset Search.
+Een veld zonder Nederlandse naam in `LABELS` in `datasets.py` verschijnt onder zijn schema.org-naam.
+
+- `site/templates/`: de Jinja-templates (`base.html` met kop en voet, `dataset.html`, `catalog.html`, `overview.html`, en `macros.html`)
+- `site/assets/`: stylesheet, logo en lettertype; de build kopieert ze naar `output/datasets/assets/`
+
+Bekijken kan lokaal met de `lod.podiumkunst.net`-repository: lever `output/` daar af met `receive-catalog.sh` (zie `data-catalogs.md` daar) en open http://localhost:8000/datasets.
+
 ### Een organisatie of dataset toevoegen
 
 Elke organisatie heeft een eigen map met een `organisations/<organisatie>/datasets.toml`. 

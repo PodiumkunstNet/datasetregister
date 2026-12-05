@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% import "macros.html" as m %}
+{% block content %}
+<h1>Datasets</h1>
+<p class="intro">
+    De afgelopen jaren zijn er in verschillende projecten datasets gemaakt onder de vlag van Podiumkunst.net.
+    Ze zijn beschreven voor het
+    <a href="https://datasetregister.netwerkdigitaalerfgoed.nl/datasets">NDE Datasetregister</a>
+    en beschikbaar voor hergebruik: te downloaden of te bevragen via de links bij elke dataset.
+</p>
+<div class="divider"></div>
+{% for catalog in catalogs %}
+<h2><a href="{{ catalog.path }}">{{ catalog.title }}</a></h2>
+{% for dataset in catalog.datasets %}{{ m.item(dataset) }}{% endfor %}
+{% endfor %}
+{% endblock %}

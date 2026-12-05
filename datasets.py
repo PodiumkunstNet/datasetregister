@@ -19,6 +19,7 @@ fails. Warnings and infos are printed but do not fail the run.
 """
 import argparse
 import json
+import shutil
 import sys
 import tomllib
 import urllib.error
@@ -28,6 +29,7 @@ from datetime import date
 from pathlib import Path
 
 import pyshacl
+from jinja2 import Environment, FileSystemLoader
 from rdflib import RDF, Graph, URIRef
 from rdflib.namespace import SH
 from rdflib.util import guess_format
@@ -37,7 +39,9 @@ ORGANISATIONS_DIR = ROOT / "organisations"
 OUTPUT_DIR = ROOT / "output"
 DATASET_DIR = OUTPUT_DIR / "dataset"          # served as /dataset/<slug>
 CATALOG_DIR = OUTPUT_DIR / "datacatalog"      # served as /datacatalog/<org>
-OUTPUT_SUFFIXES = (".jsonld", ".ttl")
+OVERVIEW_DIR = OUTPUT_DIR / "datasets"        # served as /datasets, with assets/
+OUTPUT_SUFFIXES = (".jsonld", ".ttl", ".html")
+SITE_DIR = ROOT / "site"                      # templates/ and assets/ of the HTML pages
 # The IRIs are served from the files in output/, so they must match the file names.
 IRI_BASE = "https://lod.podiumkunst.net"
 PROFILE_PATH = ROOT / "profile" / "nde-dataset-register.ttl"
@@ -253,18 +257,20 @@ def write_organisation(config_path: Path) -> list[Path]:
     DATASET_DIR.mkdir(parents=True, exist_ok=True)
     CATALOG_DIR.mkdir(parents=True, exist_ok=True)
 
-    written, descriptions = [], []
-    for dataset in config.get("datasets", []):
-        dataset = config.get("defaults", {}) | dataset
-        description = build_description(organisation, dataset, catalog_id)
-        descriptions.append(description)
-        written.append(write_jsonld(DATASET_DIR / f"{dataset['slug']}.jsonld", description))
+    datasets = [config.get("defaults", {}) | dataset for dataset in config.get("datasets", [])]
+    descriptions = [build_description(organisation, dataset, catalog_id) for dataset in datasets]
+    catalog_data = build_catalog(organisation, catalog, descriptions) if catalog else None
 
-    if catalog:
-        written.append(write_jsonld(
-            CATALOG_DIR / f"{config_path.parent.name}.jsonld",
-            build_catalog(organisation, catalog, descriptions),
-        ))
+    written = []
+    for dataset, description in zip(datasets, descriptions):
+        path = write_jsonld(DATASET_DIR / f"{dataset['slug']}.jsonld", description)
+        write_html(path, render_dataset(description, catalog_data))
+        written.append(path)
+
+    if catalog_data:
+        path = write_jsonld(CATALOG_DIR / f"{config_path.parent.name}.jsonld", catalog_data)
+        write_html(path, render_catalog(catalog_data))
+        written.append(path)
 
     return written
 
@@ -311,6 +317,185 @@ def prune_output(configs: list[Path]):
             if path.stem not in keep or path.suffix not in OUTPUT_SUFFIXES:
                 print(f"Removing {path.relative_to(ROOT)}: not in any datasets.toml")
                 path.unlink()
+
+
+# --- HTML pages --------------------------------------------------------------
+# Made from the same JSON-LD as the .jsonld and .ttl files, so a page shows
+# everything its RDF holds (the NDE requirements ask for that). A property
+# without a label below is shown under its schema.org name, never left out.
+
+LABELS = {
+    "name": "Naam", "description": "Omschrijving", "identifier": "Identifier",
+    "dateCreated": "Gemaakt", "datePublished": "Gepubliceerd", "dateModified": "Bijgewerkt",
+    "inLanguage": "Taal", "version": "Versie", "includedInDataCatalog": "Datacatalogus",
+    "keywords": "Trefwoorden", "genre": "Genre", "about": "Onderwerp", "license": "Licentie",
+    "spatialCoverage": "Ruimtelijke dekking", "temporalCoverage": "Tijdsdekking",
+    "url": "Website", "mainEntityOfPage": "Meer info", "contentUrl": "URL",
+    "encodingFormat": "Formaat", "usageInfo": "Protocol", "creator": "Maker",
+    "publisher": "Uitgever", "sameAs": "Zie ook", "email": "E-mail",
+    "contactPoint": "Contact",
+}
+BADGES = ("keywords", "genre")       # shown as labels
+CODES = ("identifier",)              # shown as code
+FIRST = ("name", "description")     # shown first; the rest in the order of the JSON-LD
+SUMMARY_LENGTH = 220
+
+
+def _env() -> Environment:
+    return Environment(loader=FileSystemLoader(SITE_DIR / "templates"),
+                       autoescape=True, trim_blocks=True, lstrip_blocks=True)
+
+
+def _path(iri: str) -> str:
+    """Our own IRIs as a path, so the links also work on a local test server."""
+    return iri.removeprefix(IRI_BASE) if iri.startswith(IRI_BASE + "/") else iri
+
+
+def _is_lang(value) -> bool:
+    return isinstance(value, dict) and "@language" in value
+
+
+def texts(value, lang: str = "nl") -> list[str]:
+    """The texts of a value in one language (any language if it has none)."""
+    values = _as_list(value)
+    if not any(_is_lang(v) for v in values):
+        return [str(v.get("@value", v)) if isinstance(v, dict) else str(v) for v in values]
+    return [v["@value"] for v in values if _is_lang(v) and v["@language"] == lang]
+
+
+def title(node: dict) -> str:
+    return (texts(node.get("name", ""), "nl") or texts(node.get("name", ""), "en") or [node["@id"]])[0]
+
+
+def summary(node: dict) -> str:
+    text = (texts(node.get("description", ""), "nl") or [""])[0]
+    return text if len(text) <= SUMMARY_LENGTH else text[:SUMMARY_LENGTH].rstrip() + "…"
+
+
+def _value(item, names: dict) -> dict:
+    """One value for a template: text, and a link (href) where it has one."""
+    if isinstance(item, dict) and "@id" in item:
+        iri = item["@id"]
+        return {"text": names.get(iri, iri), "href": _path(iri)}
+    text = str(item.get("@value", item)) if isinstance(item, dict) else str(item)
+    if text.startswith(("http://", "https://")):
+        return {"text": text, "href": _path(text)}
+    if "@" in text and " " not in text:
+        return {"text": text, "href": f"mailto:{text}"}
+    return {"text": text}
+
+
+def rows(node: dict, names: dict, skip=()) -> list[dict]:
+    """Label → values rows for every property of a JSON-LD node. Texts in more
+    languages get a row per language: Dutch first, then English, then others;
+    a language whose texts are the same as Dutch gets no row of its own."""
+    result = []
+    keys = sorted(node, key=lambda key: FIRST.index(key) if key in FIRST else len(FIRST))
+    for key in keys:
+        value = node[key]
+        if key.startswith("@") or key in skip:
+            continue
+        label = LABELS.get(key, key)
+        style = "badges" if key in BADGES else "code" if key in CODES else None
+        values = _as_list(value)
+        if any(_is_lang(v) for v in values):
+            langs = sorted({v["@language"] for v in values if _is_lang(v)},
+                           key=lambda lang: (lang != "nl", lang != "en", lang))
+            for lang in langs:
+                if lang != "nl" and "nl" in langs and texts(values, lang) == texts(values, "nl"):
+                    continue
+                result.append({
+                    "label": label if lang == "nl" else f"{label} ({lang})",
+                    "values": [{"text": t} for t in texts(values, lang)],
+                    "style": style,
+                })
+        elif key == "contactPoint":
+            for contact in values:
+                parts = texts(contact.get("name", "")) + texts(contact.get("email", ""))
+                result.append({"label": label, "values": [_value(p, names) for p in parts]})
+        else:
+            result.append({"label": label, "values": [_value(v, names) for v in values],
+                           "style": style})
+    return result
+
+
+def _organisation(node: dict) -> dict:
+    """The organisation node of a description or catalog."""
+    return node["publisher"] if "name" in node.get("publisher", {}) else {}
+
+
+def _names(*nodes: dict) -> dict:
+    """IRI → name, to show names instead of IRIs in links."""
+    return {node["@id"]: title(node) for node in nodes if node and "@id" in node}
+
+
+def _page_jsonld(data: dict) -> str:
+    # "</" would end the <script> element early.
+    return json.dumps(data, indent=2, ensure_ascii=False).replace("</", "<\\/")
+
+
+def render_dataset(description: dict, catalog: dict | None) -> str:
+    organisation = _organisation(description)
+    names = _names(organisation, catalog or {})
+    return _env().get_template("dataset.html").render(
+        title=title(description),
+        summary=summary(description),
+        iri=description["@id"],
+        path=_path(description["@id"]),
+        jsonld=_page_jsonld(description),
+        catalog=_value({"@id": catalog["@id"]}, names) if catalog else None,
+        rows=rows(description, names, skip=("distribution",)),
+        organisation=rows(organisation, names),
+        distributions=[rows(d, names) for d in description.get("distribution", [])],
+    )
+
+
+def _dataset_item(description: dict, names: dict, details: bool) -> dict:
+    item = {"title": title(description), "summary": summary(description),
+            "path": _path(description["@id"])}
+    if details:
+        item["rows"] = rows(description, names, skip=("distribution",))
+        item["distributions"] = [rows(d, names) for d in description.get("distribution", [])]
+    return item
+
+
+def render_catalog(catalog: dict) -> str:
+    organisation = _organisation(catalog)
+    names = _names(organisation, catalog)
+    return _env().get_template("catalog.html").render(
+        title=title(catalog),
+        summary=summary(catalog),
+        iri=catalog["@id"],
+        path=_path(catalog["@id"]),
+        jsonld=_page_jsonld(catalog),
+        rows=rows(catalog, names, skip=("dataset", "publisher")),
+        organisation=rows(organisation, names),
+        # All details of each dataset are in the catalog's RDF, so also on its page.
+        datasets=[_dataset_item(d, names, details=True) for d in catalog.get("dataset", [])],
+    )
+
+
+def write_html(jsonld_path: Path, html: str):
+    jsonld_path.with_suffix(".html").write_text(html, encoding="utf-8")
+
+
+def write_overview():
+    """The overview page /datasets, from all catalogs in output/ (also those
+    of organisations not built this time), and its assets."""
+    catalogs = []
+    for path in sorted(CATALOG_DIR.glob("*.jsonld")):
+        catalog = json.loads(path.read_text(encoding="utf-8"))
+        catalogs.append({
+            "title": title(catalog),
+            "path": _path(catalog["@id"]),
+            "datasets": [_dataset_item(d, {}, details=False) for d in catalog.get("dataset", [])],
+        })
+    OVERVIEW_DIR.mkdir(parents=True, exist_ok=True)
+    (OVERVIEW_DIR / "index.html").write_text(
+        _env().get_template("overview.html").render(title="Datasets", catalogs=catalogs),
+        encoding="utf-8")
+    shutil.rmtree(OVERVIEW_DIR / "assets", ignore_errors=True)
+    shutil.copytree(SITE_DIR / "assets", OVERVIEW_DIR / "assets")
 
 
 def load_profile() -> Graph:
@@ -528,6 +713,7 @@ def main():
             for path in write_organisation(config)
         ]
         prune_output(all_configs)
+        write_overview()
 
     profile = load_profile()
     violations = sum(validate(path, profile) for path in paths)
