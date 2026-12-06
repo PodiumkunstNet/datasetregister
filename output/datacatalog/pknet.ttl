@@ -36,6 +36,7 @@
     schema:publisher <https://podiumkunst.net> ;
     schema:spatialCoverage <https://www.geonames.org/2750405> ;
     schema:temporalCoverage "1900/.." ;
+    schema:url <https://lod.podiumkunst.net/skosmos/muziekthesaurus/nl/> ;
     schema:version "1.0" .
 
 <https://lod.podiumkunst.net/dataset/som-dutch-classical-works> a schema:Dataset ;
@@ -121,6 +122,7 @@
     schema:publisher <https://podiumkunst.net> ;
     schema:spatialCoverage <https://www.geonames.org/2750405> ;
     schema:temporalCoverage "1900/.." ;
+    schema:url <https://lod.podiumkunst.net/skosmos/uitvoeringsmedium/nl/> ;
     schema:version "1.0" .
 
 <https://lod.podiumkunst.net/datacatalog/pknet> a schema:DataCatalog ;

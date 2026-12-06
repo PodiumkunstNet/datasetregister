@@ -81,6 +81,9 @@
     "@id": "https://www.geonames.org/2750405"
   },
   "temporalCoverage": "1900/..",
+  "url": {
+    "@id": "https://lod.podiumkunst.net/skosmos/muziekthesaurus/nl/"
+  },
   "creator": {
     "@id": "https://podiumkunst.net"
   },
