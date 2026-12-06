@@ -195,6 +195,20 @@
           "@value": "music ensembles"
         }
       ],
+      "about": [
+        {
+          "@id": "http://www.wikidata.org/entity/Q4327689"
+        },
+        {
+          "@id": "http://vocab.getty.edu/aat/300026430"
+        },
+        {
+          "@id": "http://www.wikidata.org/entity/Q187947"
+        },
+        {
+          "@id": "http://vocab.getty.edu/aat/300026427"
+        }
+      ],
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
@@ -368,6 +382,32 @@
           "@value": "vocalists"
         }
       ],
+      "about": [
+        {
+          "@id": "http://www.wikidata.org/entity/Q36834"
+        },
+        {
+          "@id": "http://vocab.getty.edu/aat/300025671"
+        },
+        {
+          "@id": "http://www.wikidata.org/entity/Q1643514"
+        },
+        {
+          "@id": "http://vocab.getty.edu/aat/300025667"
+        },
+        {
+          "@id": "http://www.wikidata.org/entity/Q822146"
+        },
+        {
+          "@id": "http://vocab.getty.edu/aat/300025675"
+        },
+        {
+          "@id": "http://www.wikidata.org/entity/Q639669"
+        },
+        {
+          "@id": "http://vocab.getty.edu/aat/300025666"
+        }
+      ],
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
@@ -520,6 +560,20 @@
         {
           "@language": "en",
           "@value": "songwriters"
+        }
+      ],
+      "about": [
+        {
+          "@id": "http://www.wikidata.org/entity/Q1261571"
+        },
+        {
+          "@id": "http://www.wikidata.org/entity/Q2088357"
+        },
+        {
+          "@id": "http://www.wikidata.org/entity/Q1537056"
+        },
+        {
+          "@id": "http://vocab.getty.edu/page/aat/300205073"
         }
       ],
       "license": {

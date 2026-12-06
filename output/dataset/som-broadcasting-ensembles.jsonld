@@ -88,6 +88,20 @@
       "@value": "songwriters"
     }
   ],
+  "about": [
+    {
+      "@id": "http://www.wikidata.org/entity/Q1261571"
+    },
+    {
+      "@id": "http://www.wikidata.org/entity/Q2088357"
+    },
+    {
+      "@id": "http://www.wikidata.org/entity/Q1537056"
+    },
+    {
+      "@id": "http://vocab.getty.edu/page/aat/300205073"
+    }
+  ],
   "license": {
     "@id": "https://creativecommons.org/licenses/by/4.0/"
   },

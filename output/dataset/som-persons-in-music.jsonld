@@ -104,6 +104,32 @@
       "@value": "vocalists"
     }
   ],
+  "about": [
+    {
+      "@id": "http://www.wikidata.org/entity/Q36834"
+    },
+    {
+      "@id": "http://vocab.getty.edu/aat/300025671"
+    },
+    {
+      "@id": "http://www.wikidata.org/entity/Q1643514"
+    },
+    {
+      "@id": "http://vocab.getty.edu/aat/300025667"
+    },
+    {
+      "@id": "http://www.wikidata.org/entity/Q822146"
+    },
+    {
+      "@id": "http://vocab.getty.edu/aat/300025675"
+    },
+    {
+      "@id": "http://www.wikidata.org/entity/Q639669"
+    },
+    {
+      "@id": "http://vocab.getty.edu/aat/300025666"
+    }
+  ],
   "license": {
     "@id": "https://creativecommons.org/licenses/by/4.0/"
   },

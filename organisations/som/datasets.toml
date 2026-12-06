@@ -38,6 +38,12 @@ name.en = "Sheet music treasures"
 name.nl = "Muziekschatten DataSpace"
 description.en = "Linked Open dataset on the sheet music contained in the collection of the Stichting Omroep Muziek and music-related persons and ensembles. This includes structured bibliographic descriptions of both published (ruleset: ISBD-PM) and unpublished, handwritten musical materials in various styles, genres and performance media. The unpublished category concerns music manuscripts that were written/arranged especially for the radio and television ensembles in the period from 1925 to the present day. Related names have been and will be standardised and published as such."
 description.nl = "Linked Open dataset over de bladmuziek van de Nederlandse publieke omroep en muziekgerelateerde personen en ensembles. Deze omvat gestructureerde bibliografische beschrijvingen van zowel uitgegeven (regelset: ISBD-PM) als ongepubliceerde, handgeschreven muziekmaterialen in diverse stijlen, genres en bezettingen. De ongepubliceerde categorie betreft muziekmanuscripten die speciaal voor de omroepensembles zijn geschreven/gearrangeerd en voor radio en televisie zijn uitgevoerd in de periode tussen 1925 tot nu. Hieraan gerelateerde namen zijn en worden zoveel mogelijk gestandaardiseerd en als zodanig gepubliceerd."
+about = [
+    "http://www.wikidata.org/entity/Q4327689",
+    "http://vocab.getty.edu/aat/300026430",
+    "http://www.wikidata.org/entity/Q187947",
+    "http://vocab.getty.edu/aat/300026427"
+]
 date_created = "2017-01-01"
 date_published = "2017-12-31"
 date_modified = "2026-03-12"
@@ -61,6 +67,16 @@ name.en = "People in music"
 name.nl = "Muziekpersonen"
 description.en = "Linked Open Data Terminology resource for the unambiguous identification of persons in the music domain. Contains richly metadated personal entities that have a relationship with the sheet music collection of the Stichting Omroep Muziek. This includes composers, arrangers, lyricists, songwriters and performing artists."
 description.nl = "Linked Open Data Terminologiebron ten behoeve van eenduidige identificatie van en informatievoorziening over muziekpersonen. Bevat rijk gemetadateerde persoonsentiteiten die een relatie hebben met de bladmuziekcollectie van de Stichting Omroep Muziek. Denk hierbij aan met name componisten, arrangeurs, liedschrijvers en uitvoerenden."
+about = [
+    "http://www.wikidata.org/entity/Q36834",
+    "http://vocab.getty.edu/aat/300025671",
+    "http://www.wikidata.org/entity/Q1643514",
+    "http://vocab.getty.edu/aat/300025667",
+    "http://www.wikidata.org/entity/Q822146",
+    "http://vocab.getty.edu/aat/300025675",
+    "http://www.wikidata.org/entity/Q639669",
+    "http://vocab.getty.edu/aat/300025666",
+]
 date_created = "2017-01-01"
 date_published = "2017-12-31"
 date_modified = "2026-03-12"
@@ -84,6 +100,12 @@ name.en = "Broadcasting ensembles"
 name.nl = "Omroepensembles"
 description.en = "Linked Open Data Terminology resource for the unambiguous identification of persons in the music domain. Contains richly metadated personal entities that have a relationship with the sheet music collection of the Stichting Omroep Muziek. This includes bigbands, light orchestras, chamber ensembles, combo's, vocal ensembles all having performed on Dutch radio and television (tv)."
 description.nl = "Linked Open Data Terminologiebron ten behoeve van eenduidige identificatie van en informatievoorziening over omroepensembles. Bevat rijk gemetadateerde ensemble-entiteiten die een relatie hebben met de bladmuziekcollectie van de Stichting Omroep Muziek. Denk hierbij aan met name bigbands, amusementsorkesten, combo's, kamermuziekensembles, mandoline-orkesten, accordeonensembles, vocale ensembles die hebben opgetreden voor radio en televisie (tv)."
+about = [
+    "http://www.wikidata.org/entity/Q1261571",
+    "http://www.wikidata.org/entity/Q2088357",
+    "http://www.wikidata.org/entity/Q1537056",
+    "http://vocab.getty.edu/page/aat/300205073"
+]
 date_created = "2017-01-01"
 date_published = "2017-12-31"
 date_modified = "2026-11-16"

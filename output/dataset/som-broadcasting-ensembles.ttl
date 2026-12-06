@@ -1,6 +1,10 @@
 @prefix schema: <https://schema.org/> .
 
 <https://lod.podiumkunst.net/dataset/som-broadcasting-ensembles> a schema:Dataset ;
+    schema:about <http://vocab.getty.edu/page/aat/300205073>,
+        <http://www.wikidata.org/entity/Q1261571>,
+        <http://www.wikidata.org/entity/Q1537056>,
+        <http://www.wikidata.org/entity/Q2088357> ;
     schema:creator <https://www.omroepmuziek.nl> ;
     schema:dateCreated "2017-01-01"^^schema:Date ;
     schema:dateModified "2026-11-16"^^schema:Date ;

@@ -1,6 +1,14 @@
 @prefix schema: <https://schema.org/> .
 
 <https://lod.podiumkunst.net/dataset/som-persons-in-music> a schema:Dataset ;
+    schema:about <http://vocab.getty.edu/aat/300025666>,
+        <http://vocab.getty.edu/aat/300025667>,
+        <http://vocab.getty.edu/aat/300025671>,
+        <http://vocab.getty.edu/aat/300025675>,
+        <http://www.wikidata.org/entity/Q1643514>,
+        <http://www.wikidata.org/entity/Q36834>,
+        <http://www.wikidata.org/entity/Q639669>,
+        <http://www.wikidata.org/entity/Q822146> ;
     schema:creator <https://www.omroepmuziek.nl> ;
     schema:dateCreated "2017-01-01"^^schema:Date ;
     schema:dateModified "2026-03-12"^^schema:Date ;

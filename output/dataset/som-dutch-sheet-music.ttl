@@ -1,6 +1,10 @@
 @prefix schema: <https://schema.org/> .
 
 <https://lod.podiumkunst.net/dataset/som-dutch-sheet-music> a schema:Dataset ;
+    schema:about <http://vocab.getty.edu/aat/300026427>,
+        <http://vocab.getty.edu/aat/300026430>,
+        <http://www.wikidata.org/entity/Q187947>,
+        <http://www.wikidata.org/entity/Q4327689> ;
     schema:creator <https://www.omroepmuziek.nl> ;
     schema:dateCreated "2017-01-01"^^schema:Date ;
     schema:dateModified "2026-03-12"^^schema:Date ;

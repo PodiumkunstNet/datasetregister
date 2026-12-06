@@ -135,6 +135,20 @@
       "@value": "music ensembles"
     }
   ],
+  "about": [
+    {
+      "@id": "http://www.wikidata.org/entity/Q4327689"
+    },
+    {
+      "@id": "http://vocab.getty.edu/aat/300026430"
+    },
+    {
+      "@id": "http://www.wikidata.org/entity/Q187947"
+    },
+    {
+      "@id": "http://vocab.getty.edu/aat/300026427"
+    }
+  ],
   "license": {
     "@id": "https://creativecommons.org/licenses/by/4.0/"
   },
