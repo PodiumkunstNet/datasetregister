@@ -17,6 +17,7 @@
             schema:inLanguage "en-US",
                 "nl-NL" ;
             schema:license <https://creativecommons.org/licenses/by/4.0/> ;
+            schema:mainEntityOfPage <https://lod.podiumkunst.net/som/> ;
             schema:name "SPARQL-endpoint"@nl ;
             schema:usageInfo <https://www.w3.org/TR/sparql11-protocol/> ] ;
     schema:identifier "https://lod.podiumkunst.net/dataset/pknet-music-thesaurus" ;

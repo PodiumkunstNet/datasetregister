@@ -142,6 +142,9 @@
       },
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://lod.podiumkunst.net/som/"
       }
     }
   ]
