@@ -372,14 +372,21 @@ def summary(node: dict) -> str:
     return text if len(text) <= SUMMARY_LENGTH else text[:SUMMARY_LENGTH].rstrip() + "…"
 
 
-def _value(item, names: dict) -> dict:
+# Properties whose values are our own dataset and catalog IRIs: their links are
+# made relative (see _path). Every other link is used as written in datasets.toml,
+# also when it is on IRI_BASE.
+RELATIVE = {"identifier", "includedInDataCatalog"}
+
+
+def _value(item, names: dict, relative: bool = False) -> dict:
     """One value for a template: text, and a link (href) where it has one."""
+    href = _path if relative else (lambda iri: iri)
     if isinstance(item, dict) and "@id" in item:
         iri = item["@id"]
-        return {"text": names.get(iri, iri), "href": _path(iri)}
+        return {"text": names.get(iri, iri), "href": href(iri)}
     text = str(item.get("@value", item)) if isinstance(item, dict) else str(item)
     if text.startswith(("http://", "https://")):
-        return {"text": text, "href": _path(text)}
+        return {"text": text, "href": href(text)}
     if "@" in text and " " not in text:
         return {"text": text, "href": f"mailto:{text}"}
     return {"text": text}
@@ -414,7 +421,8 @@ def rows(node: dict, names: dict, skip=()) -> list[dict]:
                 parts = texts(contact.get("name", "")) + texts(contact.get("email", ""))
                 result.append({"label": label, "values": [_value(p, names) for p in parts]})
         else:
-            result.append({"label": label, "values": [_value(v, names) for v in values],
+            result.append({"label": label,
+                           "values": [_value(v, names, key in RELATIVE) for v in values],
                            "style": style})
     return result
 
@@ -443,7 +451,7 @@ def render_dataset(description: dict, catalog: dict | None) -> str:
         iri=description["@id"],
         path=_path(description["@id"]),
         jsonld=_page_jsonld(description),
-        catalog=_value({"@id": catalog["@id"]}, names) if catalog else None,
+        catalog=_value({"@id": catalog["@id"]}, names, relative=True) if catalog else None,
         rows=rows(description, names, skip=("distribution",)),
         organisation=rows(organisation, names),
         distributions=[rows(d, names) for d in description.get("distribution", [])],
