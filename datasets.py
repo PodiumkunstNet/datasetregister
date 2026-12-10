@@ -145,6 +145,7 @@ DISTRIBUTION_FIELDS = [
     ("usage_info", "usageInfo", iri),
     ("license", "license", iri),
     ("main_entity_of_page", "mainEntityOfPage", iri),
+    ("documentation", "documentation", iri),
 ]
 
 DATASET_FIELDS = [
@@ -331,7 +332,7 @@ LABELS = {
     "keywords": "Trefwoorden", "genre": "Genre", "about": "Onderwerp", "license": "Licentie",
     "spatialCoverage": "Ruimtelijke dekking", "temporalCoverage": "Tijdsdekking",
     "url": "Website", "mainEntityOfPage": "Meer info", "contentUrl": "URL",
-    "encodingFormat": "Formaat", "usageInfo": "Protocol", "creator": "Maker",
+    "encodingFormat": "Formaat", "usageInfo": "Protocol", "documentation": "Documentatie", "creator": "Maker",
     "publisher": "Uitgever", "sameAs": "Zie ook", "email": "E-mail",
     "contactPoint": "Contact",
 }

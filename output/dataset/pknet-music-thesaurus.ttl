@@ -14,6 +14,7 @@
             schema:dateModified "2026-11-01"^^schema:Date ;
             schema:datePublished "2026-11-01"^^schema:Date ;
             schema:description "SPARQL endpoint"@nl ;
+            schema:documentation <https://lod.podiumkunst.net/som/?query=PREFIX%20skos%3A%20%3Chttp%3A%2F%2Fwww.w3.org%2F2004%2F02%2Fskos%2Fcore%23%3E%0ASELECT%20%3Fconcept%20%3FprefLabel%20WHERE%20%7B%0A%20%20GRAPH%20%3Chttps%3A%2F%2Fdata.podiumkunst.net%2Fdataset%2Fpknet-music-thesaurus%3E%20%7B%0A%20%20%20%20%3Fconcept%20a%20skos%3AConcept%20%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20skos%3AprefLabel%20%3FprefLabel%20.%0A%20%20%20%20FILTER%28STRSTARTS%28%3FprefLabel%2C%20%22M%22%29%29%0A%20%20%7D%0A%7D%0AORDER%20BY%20%3FprefLabel%0ALIMIT%2010> ;
             schema:inLanguage "en-US",
                 "nl-NL" ;
             schema:license <http://creativecommons.org/licenses/by/4.0/> ;
