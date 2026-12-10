@@ -14,7 +14,9 @@
             schema:dateModified "2026-11-01"^^schema:Date ;
             schema:datePublished "2026-11-01"^^schema:Date ;
             schema:description "SPARQL endpoint"@nl ;
-            schema:license <https://creativecommons.org/licenses/by/4.0/> ;
+            schema:inLanguage "en-US",
+                "nl-NL" ;
+            schema:license <http://creativecommons.org/licenses/by/4.0/> ;
             schema:name "SPARQL-endpoint"@nl ;
             schema:usageInfo <https://www.w3.org/TR/sparql11-protocol/> ] ;
     schema:identifier "https://data.podiumkunst.net/dataset/pknet-music-thesaurus" ;
@@ -27,7 +29,7 @@
         "muziekgenres"@nl,
         "muziekstijlen"@nl,
         "muzikale vormen"@nl ;
-    schema:license <https://creativecommons.org/licenses/by/4.0/> ;
+    schema:license <http://creativecommons.org/licenses/by/4.0/> ;
     schema:name "Music thesaurus"@en,
         "Muziekthesaurus"@nl ;
     schema:publisher <https://podiumkunst.net> ;

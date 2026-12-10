@@ -21,7 +21,7 @@
                 "it",
                 "nl",
                 "sk" ;
-            schema:license <https://creativecommons.org/licenses/by/4.0/> ;
+            schema:license <http://creativecommons.org/licenses/by/4.0/> ;
             schema:name "SPARQL-endpoint"@nl ;
             schema:usageInfo <https://www.w3.org/TR/sparql11-protocol/> ] ;
     schema:identifier "https://data.podiumkunst.net/dataset/som-media-of-performance" ;
@@ -42,7 +42,7 @@
         "muziekwerken"@nl,
         "uitvoeringsmedia"@nl,
         "zangstemmen"@nl ;
-    schema:license <https://creativecommons.org/licenses/by/4.0/> ;
+    schema:license <http://creativecommons.org/licenses/by/4.0/> ;
     schema:name "Medium of performance"@en,
         "Uitvoeringsmedia"@nl ;
     schema:publisher <https://podiumkunst.net> ;

@@ -108,7 +108,7 @@
         "@id": "http://www.wikidata.org/entity/Q9730"
       },
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "http://creativecommons.org/licenses/by/4.0/"
       },
       "spatialCoverage": {
         "@id": "https://www.geonames.org/2750405"
@@ -154,7 +154,7 @@
             "@id": "https://www.w3.org/TR/sparql11-protocol/"
           },
           "license": {
-            "@id": "https://creativecommons.org/licenses/by/4.0/"
+            "@id": "http://creativecommons.org/licenses/by/4.0/"
           },
           "mainEntityOfPage": {
             "@id": "https://www.podiumkunst.net/nieuws/muziekschatten-publiceert-ruim-20-000-klassieke-muziek-werken-van-nederlandse-bodem/"
@@ -253,7 +253,7 @@
         "@id": "http://www.wikidata.org/entity/Q617028"
       },
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "http://creativecommons.org/licenses/by/4.0/"
       },
       "spatialCoverage": {
         "@id": "https://www.geonames.org/2750405"
@@ -307,7 +307,7 @@
             "@id": "https://www.w3.org/TR/sparql11-protocol/"
           },
           "license": {
-            "@id": "https://creativecommons.org/licenses/by/4.0/"
+            "@id": "http://creativecommons.org/licenses/by/4.0/"
           }
         }
       ]
@@ -386,7 +386,7 @@
         "@id": "http://www.wikidata.org/entity/Q862597"
       },
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "http://creativecommons.org/licenses/by/4.0/"
       },
       "spatialCoverage": {
         "@id": "https://www.geonames.org/2750405"
@@ -435,7 +435,7 @@
             "@id": "https://www.w3.org/TR/sparql11-protocol/"
           },
           "license": {
-            "@id": "https://creativecommons.org/licenses/by/4.0/"
+            "@id": "http://creativecommons.org/licenses/by/4.0/"
           }
         }
       ]

@@ -20,7 +20,7 @@
                 "Deze data is gepubliceerd ten behoeve van de webcatalogus op muziekschatten.nl en maakt het mogelijk analoge en gedigitaliseerde muziekmaterialen te vinden en te gebruiken. Deze wordt wekelijks ververst en verrijkt."@nl ;
             schema:inLanguage "en-US",
                 "nl-NL" ;
-            schema:license <https://creativecommons.org/licenses/by/4.0/> ;
+            schema:license <http://creativecommons.org/licenses/by/4.0/> ;
             schema:mainEntityOfPage <https://www.muziekschatten.nl/page/344/over> ;
             schema:name "SPARQL-endpoint"@en,
                 "SPARQL-endpoint"@nl ;
@@ -51,7 +51,7 @@
         "publieke omroep"@nl,
         "radio"@nl,
         "televisie"@nl ;
-    schema:license <https://creativecommons.org/licenses/by/4.0/> ;
+    schema:license <http://creativecommons.org/licenses/by/4.0/> ;
     schema:name "Sheet music treasures"@en,
         "Muziekschatten DataSpace"@nl ;
     schema:publisher <https://www.omroepmuziek.nl> ;

@@ -24,7 +24,7 @@ description.en = "All open datasets on the performing arts in the Netherlands, p
 
 # Values shared by all datasets of this organisation. A dataset can override them.
 [defaults]
-license = "https://creativecommons.org/licenses/by/4.0/"
+license = "http://creativecommons.org/licenses/by/4.0/"
 in_language = ["nl-NL", "en-US"]
 version = "1.0"
 spatial_coverage = "https://www.geonames.org/2750405"

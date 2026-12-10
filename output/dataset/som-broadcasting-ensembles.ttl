@@ -19,7 +19,7 @@
             schema:description "SPARQL endpoint"@en,
                 "SPARQL endpoint"@nl ;
             schema:inLanguage "nl" ;
-            schema:license <https://creativecommons.org/licenses/by/4.0/> ;
+            schema:license <http://creativecommons.org/licenses/by/4.0/> ;
             schema:mainEntityOfPage <https://www.muziekschatten.nl/page/344/over> ;
             schema:name "SPARQL-endpoint"@en,
                 "SPARQL-endpoint"@nl ;
@@ -38,7 +38,7 @@
         "muziek"@nl,
         "omroepensembles"@nl,
         "orkestleiders"@nl ;
-    schema:license <https://creativecommons.org/licenses/by/4.0/> ;
+    schema:license <http://creativecommons.org/licenses/by/4.0/> ;
     schema:name "Broadcasting ensembles"@en,
         "Omroepensembles"@nl ;
     schema:publisher <https://www.omroepmuziek.nl> ;
