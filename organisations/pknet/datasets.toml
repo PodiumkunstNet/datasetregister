@@ -16,7 +16,7 @@ email = "data@podiumkunst.net"
 
 # The data catalog with all datasets below, published by the organisation.
 [catalog]
-id = "https://lod.podiumkunst.net/datacatalog/pknet"
+id = "https://data.podiumkunst.net/datacatalog/pknet"
 name.nl = "Open Data collectie van Podiumkunst.net"
 name.en = "Open Data collection of Podiumkunst.net"
 description.nl = "Alle open datasets over de podiumkunsten, gemaakt of gepubliceerd door podiumkunst.net."
@@ -32,7 +32,7 @@ temporal_coverage = "1900/.."
 
 [[datasets]]
 slug = "som-dutch-classical-works"
-id = "https://lod.podiumkunst.net/dataset/som-dutch-classical-works"
+id = "https://data.podiumkunst.net/dataset/som-dutch-classical-works"
 name.en = "Dutch classical compositions"
 name.nl = "Nederlandse klassieke-muziekwerken"
 description.nl = "Deze dataset is het product van een pilot voor het creëren van Werk- en Expressie-entiteiten op het gebied van de Nederlandse klassieke muziek. Het is een eerste aanzet om te komen tot een terminologiebron voor Nederlandse composities – ook in het niet-klassieke genre - ten behoeve van de eenduidige identificatie en informatievoorziening. Vooralsnog bevat deze uitsluitend entiteiten gecreëerd uit de beschrijvingen van bladmuziekitems binnen de omroepbladmuziekcollectie van de Stichting Omroep Muziek. De uri’s zijn bedoeld om duurzaam te verwijzen naar deze entiteiten."
@@ -52,7 +52,7 @@ main_entity_of_page = "https://www.podiumkunst.net/nieuws/muziekschatten-publice
 
 [[datasets]]
 slug = "som-media-of-performance"
-id = "https://lod.podiumkunst.net/dataset/som-media-of-performance"
+id = "https://data.podiumkunst.net/dataset/som-media-of-performance"
 name.en = "Medium of performance"
 name.nl = "Uitvoeringsmedia"
 description.en = "Linked Open Data hierarchically structured, multilingual terminology resource for the unambiguous identification of mediums of performance prescribed and/or used in the performing arts. This includes voices, instruments and compositions of instrumental and vocal ensembles. This source provides a solid basis for searching for repertoire based on the instrumentation (both vocal and instrumental) of a piece of music."
@@ -75,7 +75,7 @@ usage_info = "https://www.w3.org/TR/sparql11-protocol/"
 
 [[datasets]]
 slug = "pknet-music-thesaurus"
-id = "https://lod.podiumkunst.net/dataset/pknet-music-thesaurus"
+id = "https://data.podiumkunst.net/dataset/pknet-music-thesaurus"
 name.en = "Music thesaurus"
 name.nl = "Muziekthesaurus"
 description.en = "Linked Open Data Terminology resource for the unambiguous identification of musical forms, styles and genres."
@@ -93,4 +93,4 @@ name.nl = "SPARQL-endpoint"
 description.nl = "SPARQL endpoint"
 content_url = "https://lod.podiumkunst.net/sparql/som"
 usage_info = "https://www.w3.org/TR/sparql11-protocol/"
-main_entity_of_page = "https://lod.podiumkunst.net/som/"
+#main_entity_of_page = "https://lod.podiumkunst.net/som/"

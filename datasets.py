@@ -43,7 +43,7 @@ OVERVIEW_DIR = OUTPUT_DIR / "datasets"        # served as /datasets, with assets
 OUTPUT_SUFFIXES = (".jsonld", ".ttl", ".html")
 SITE_DIR = ROOT / "site"                      # templates/ and assets/ of the HTML pages
 # The IRIs are served from the files in output/, so they must match the file names.
-IRI_BASE = "https://lod.podiumkunst.net"
+IRI_BASE = "https://data.podiumkunst.net"
 PROFILE_PATH = ROOT / "profile" / "nde-dataset-register.ttl"
 API_URL = "https://datasetregister.netwerkdigitaalerfgoed.nl/api"
 PROFILE_URL = API_URL + "/shacl"  # The shapes the live register validates with.
