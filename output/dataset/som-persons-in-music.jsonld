@@ -3,8 +3,8 @@
     "@vocab": "https://schema.org/"
   },
   "@type": "Dataset",
-  "@id": "https://lod.podiumkunst.net/dataset/som-persons-in-music",
-  "identifier": "https://lod.podiumkunst.net/dataset/som-persons-in-music",
+  "@id": "https://data.podiumkunst.net/dataset/som-persons-in-music",
+  "identifier": "https://data.podiumkunst.net/dataset/som-persons-in-music",
   "name": [
     {
       "@language": "en",
@@ -40,7 +40,7 @@
   "inLanguage": "nl",
   "version": "1.0",
   "includedInDataCatalog": {
-    "@id": "https://lod.podiumkunst.net/datacatalog/som"
+    "@id": "https://data.podiumkunst.net/datacatalog/som"
   },
   "keywords": [
     {

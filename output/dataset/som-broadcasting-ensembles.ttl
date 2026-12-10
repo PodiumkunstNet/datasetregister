@@ -1,6 +1,6 @@
 @prefix schema: <https://schema.org/> .
 
-<https://lod.podiumkunst.net/dataset/som-broadcasting-ensembles> a schema:Dataset ;
+<https://data.podiumkunst.net/dataset/som-broadcasting-ensembles> a schema:Dataset ;
     schema:about <http://vocab.getty.edu/page/aat/300205073>,
         <http://www.wikidata.org/entity/Q1261571>,
         <http://www.wikidata.org/entity/Q1537056>,
@@ -24,9 +24,9 @@
             schema:name "SPARQL-endpoint"@en,
                 "SPARQL-endpoint"@nl ;
             schema:usageInfo <https://www.w3.org/TR/sparql11-protocol/> ] ;
-    schema:identifier "https://lod.podiumkunst.net/dataset/som-broadcasting-ensembles" ;
+    schema:identifier "https://data.podiumkunst.net/dataset/som-broadcasting-ensembles" ;
     schema:inLanguage "nl" ;
-    schema:includedInDataCatalog <https://lod.podiumkunst.net/datacatalog/som> ;
+    schema:includedInDataCatalog <https://data.podiumkunst.net/datacatalog/som> ;
     schema:keywords "band leaders"@en,
         "broadcasting ensembles"@en,
         "conductors"@en,

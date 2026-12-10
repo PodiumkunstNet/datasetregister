@@ -3,7 +3,7 @@
     "@vocab": "https://schema.org/"
   },
   "@type": "DataCatalog",
-  "@id": "https://lod.podiumkunst.net/datacatalog/pknet",
+  "@id": "https://data.podiumkunst.net/datacatalog/pknet",
   "name": [
     {
       "@language": "nl",
@@ -50,8 +50,8 @@
   "dataset": [
     {
       "@type": "Dataset",
-      "@id": "https://lod.podiumkunst.net/dataset/som-dutch-classical-works",
-      "identifier": "https://lod.podiumkunst.net/dataset/som-dutch-classical-works",
+      "@id": "https://data.podiumkunst.net/dataset/som-dutch-classical-works",
+      "identifier": "https://data.podiumkunst.net/dataset/som-dutch-classical-works",
       "name": [
         {
           "@language": "en",
@@ -84,7 +84,7 @@
       ],
       "version": "1.0",
       "includedInDataCatalog": {
-        "@id": "https://lod.podiumkunst.net/datacatalog/pknet"
+        "@id": "https://data.podiumkunst.net/datacatalog/pknet"
       },
       "keywords": [
         {
@@ -164,8 +164,8 @@
     },
     {
       "@type": "Dataset",
-      "@id": "https://lod.podiumkunst.net/dataset/som-media-of-performance",
-      "identifier": "https://lod.podiumkunst.net/dataset/som-media-of-performance",
+      "@id": "https://data.podiumkunst.net/dataset/som-media-of-performance",
+      "identifier": "https://data.podiumkunst.net/dataset/som-media-of-performance",
       "name": [
         {
           "@language": "en",
@@ -209,7 +209,7 @@
       ],
       "version": "1.0",
       "includedInDataCatalog": {
-        "@id": "https://lod.podiumkunst.net/datacatalog/pknet"
+        "@id": "https://data.podiumkunst.net/datacatalog/pknet"
       },
       "keywords": [
         {
@@ -314,8 +314,8 @@
     },
     {
       "@type": "Dataset",
-      "@id": "https://lod.podiumkunst.net/dataset/pknet-music-thesaurus",
-      "identifier": "https://lod.podiumkunst.net/dataset/pknet-music-thesaurus",
+      "@id": "https://data.podiumkunst.net/dataset/pknet-music-thesaurus",
+      "identifier": "https://data.podiumkunst.net/dataset/pknet-music-thesaurus",
       "name": [
         {
           "@language": "en",
@@ -354,7 +354,7 @@
       ],
       "version": "1.0",
       "includedInDataCatalog": {
-        "@id": "https://lod.podiumkunst.net/datacatalog/pknet"
+        "@id": "https://data.podiumkunst.net/datacatalog/pknet"
       },
       "keywords": [
         {
@@ -436,9 +436,6 @@
           },
           "license": {
             "@id": "https://creativecommons.org/licenses/by/4.0/"
-          },
-          "mainEntityOfPage": {
-            "@id": "https://lod.podiumkunst.net/som/"
           }
         }
       ]

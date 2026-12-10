@@ -3,8 +3,8 @@
     "@vocab": "https://schema.org/"
   },
   "@type": "Dataset",
-  "@id": "https://lod.podiumkunst.net/dataset/som-broadcasting-ensembles",
-  "identifier": "https://lod.podiumkunst.net/dataset/som-broadcasting-ensembles",
+  "@id": "https://data.podiumkunst.net/dataset/som-broadcasting-ensembles",
+  "identifier": "https://data.podiumkunst.net/dataset/som-broadcasting-ensembles",
   "name": [
     {
       "@language": "en",
@@ -40,7 +40,7 @@
   "inLanguage": "nl",
   "version": "1.0",
   "includedInDataCatalog": {
-    "@id": "https://lod.podiumkunst.net/datacatalog/som"
+    "@id": "https://data.podiumkunst.net/datacatalog/som"
   },
   "keywords": [
     {

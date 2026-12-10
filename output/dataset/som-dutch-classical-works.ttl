@@ -1,6 +1,6 @@
 @prefix schema: <https://schema.org/> .
 
-<https://lod.podiumkunst.net/dataset/som-dutch-classical-works> a schema:Dataset ;
+<https://data.podiumkunst.net/dataset/som-dutch-classical-works> a schema:Dataset ;
     schema:about <http://www.wikidata.org/entity/Q9730> ;
     schema:creator <https://podiumkunst.net> ;
     schema:dateCreated "2024-01-01"^^schema:Date ;
@@ -19,10 +19,10 @@
             schema:mainEntityOfPage <https://www.podiumkunst.net/nieuws/muziekschatten-publiceert-ruim-20-000-klassieke-muziek-werken-van-nederlandse-bodem/> ;
             schema:name "SPARQL-endpoint"@nl ;
             schema:usageInfo <https://www.w3.org/TR/sparql11-protocol/> ] ;
-    schema:identifier "https://lod.podiumkunst.net/dataset/som-dutch-classical-works" ;
+    schema:identifier "https://data.podiumkunst.net/dataset/som-dutch-classical-works" ;
     schema:inLanguage "en-US",
         "nl-NL" ;
-    schema:includedInDataCatalog <https://lod.podiumkunst.net/datacatalog/pknet> ;
+    schema:includedInDataCatalog <https://data.podiumkunst.net/datacatalog/pknet> ;
     schema:keywords "music compositions"@en,
         "componisten"@nl,
         "composities"@nl,

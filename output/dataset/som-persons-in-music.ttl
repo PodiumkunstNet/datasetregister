@@ -1,6 +1,6 @@
 @prefix schema: <https://schema.org/> .
 
-<https://lod.podiumkunst.net/dataset/som-persons-in-music> a schema:Dataset ;
+<https://data.podiumkunst.net/dataset/som-persons-in-music> a schema:Dataset ;
     schema:about <http://vocab.getty.edu/aat/300025666>,
         <http://vocab.getty.edu/aat/300025667>,
         <http://vocab.getty.edu/aat/300025671>,
@@ -28,9 +28,9 @@
             schema:name "SPARQL-endpoint"@en,
                 "SPARQL-endpoint"@nl ;
             schema:usageInfo <https://www.w3.org/TR/sparql11-protocol/> ] ;
-    schema:identifier "https://lod.podiumkunst.net/dataset/som-persons-in-music" ;
+    schema:identifier "https://data.podiumkunst.net/dataset/som-persons-in-music" ;
     schema:inLanguage "nl" ;
-    schema:includedInDataCatalog <https://lod.podiumkunst.net/datacatalog/som> ;
+    schema:includedInDataCatalog <https://data.podiumkunst.net/datacatalog/som> ;
     schema:keywords "arrangers"@en,
         "composers"@en,
         "lyricists"@en,

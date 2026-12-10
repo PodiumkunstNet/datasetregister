@@ -1,6 +1,6 @@
 @prefix schema: <https://schema.org/> .
 
-<https://lod.podiumkunst.net/dataset/som-broadcasting-ensembles> a schema:Dataset ;
+<https://data.podiumkunst.net/dataset/som-broadcasting-ensembles> a schema:Dataset ;
     schema:about <http://vocab.getty.edu/page/aat/300205073>,
         <http://www.wikidata.org/entity/Q1261571>,
         <http://www.wikidata.org/entity/Q1537056>,
@@ -24,9 +24,9 @@
             schema:name "SPARQL-endpoint"@en,
                 "SPARQL-endpoint"@nl ;
             schema:usageInfo <https://www.w3.org/TR/sparql11-protocol/> ] ;
-    schema:identifier "https://lod.podiumkunst.net/dataset/som-broadcasting-ensembles" ;
+    schema:identifier "https://data.podiumkunst.net/dataset/som-broadcasting-ensembles" ;
     schema:inLanguage "nl" ;
-    schema:includedInDataCatalog <https://lod.podiumkunst.net/datacatalog/som> ;
+    schema:includedInDataCatalog <https://data.podiumkunst.net/datacatalog/som> ;
     schema:keywords "band leaders"@en,
         "broadcasting ensembles"@en,
         "conductors"@en,
@@ -47,7 +47,7 @@
     schema:url <https://data.muziekschatten.nl> ;
     schema:version "1.0" .
 
-<https://lod.podiumkunst.net/dataset/som-dutch-sheet-music> a schema:Dataset ;
+<https://data.podiumkunst.net/dataset/som-dutch-sheet-music> a schema:Dataset ;
     schema:about <http://vocab.getty.edu/aat/300026427>,
         <http://vocab.getty.edu/aat/300026430>,
         <http://www.wikidata.org/entity/Q187947>,
@@ -72,10 +72,10 @@
             schema:name "SPARQL-endpoint"@en,
                 "SPARQL-endpoint"@nl ;
             schema:usageInfo <https://www.w3.org/TR/sparql11-protocol/> ] ;
-    schema:identifier "https://lod.podiumkunst.net/dataset/som-dutch-sheet-music" ;
+    schema:identifier "https://data.podiumkunst.net/dataset/som-dutch-sheet-music" ;
     schema:inLanguage "en-US",
         "nl-NL" ;
-    schema:includedInDataCatalog <https://lod.podiumkunst.net/datacatalog/som> ;
+    schema:includedInDataCatalog <https://data.podiumkunst.net/datacatalog/som> ;
     schema:keywords "The Netherlands"@en,
         "arrangements"@en,
         "composers"@en,
@@ -107,7 +107,7 @@
     schema:url <https://data.muziekschatten.nl> ;
     schema:version "1.0" .
 
-<https://lod.podiumkunst.net/dataset/som-persons-in-music> a schema:Dataset ;
+<https://data.podiumkunst.net/dataset/som-persons-in-music> a schema:Dataset ;
     schema:about <http://vocab.getty.edu/aat/300025666>,
         <http://vocab.getty.edu/aat/300025667>,
         <http://vocab.getty.edu/aat/300025671>,
@@ -135,9 +135,9 @@
             schema:name "SPARQL-endpoint"@en,
                 "SPARQL-endpoint"@nl ;
             schema:usageInfo <https://www.w3.org/TR/sparql11-protocol/> ] ;
-    schema:identifier "https://lod.podiumkunst.net/dataset/som-persons-in-music" ;
+    schema:identifier "https://data.podiumkunst.net/dataset/som-persons-in-music" ;
     schema:inLanguage "nl" ;
-    schema:includedInDataCatalog <https://lod.podiumkunst.net/datacatalog/som> ;
+    schema:includedInDataCatalog <https://data.podiumkunst.net/datacatalog/som> ;
     schema:keywords "arrangers"@en,
         "composers"@en,
         "lyricists"@en,
@@ -162,10 +162,10 @@
     schema:url <https://data.muziekschatten.nl> ;
     schema:version "1.0" .
 
-<https://lod.podiumkunst.net/datacatalog/som> a schema:DataCatalog ;
-    schema:dataset <https://lod.podiumkunst.net/dataset/som-broadcasting-ensembles>,
-        <https://lod.podiumkunst.net/dataset/som-dutch-sheet-music>,
-        <https://lod.podiumkunst.net/dataset/som-persons-in-music> ;
+<https://data.podiumkunst.net/datacatalog/som> a schema:DataCatalog ;
+    schema:dataset <https://data.podiumkunst.net/dataset/som-broadcasting-ensembles>,
+        <https://data.podiumkunst.net/dataset/som-dutch-sheet-music>,
+        <https://data.podiumkunst.net/dataset/som-persons-in-music> ;
     schema:description "All open datasets published by Stichting Omroep Muziek."@en,
         "Alle open datasets gemaakt of gepubliceerd door de Stichting Omroep Muziek."@nl ;
     schema:name "Open Data collection of Stichting Omroep Muziek"@en,

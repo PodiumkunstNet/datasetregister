@@ -3,8 +3,8 @@
     "@vocab": "https://schema.org/"
   },
   "@type": "Dataset",
-  "@id": "https://lod.podiumkunst.net/dataset/som-dutch-classical-works",
-  "identifier": "https://lod.podiumkunst.net/dataset/som-dutch-classical-works",
+  "@id": "https://data.podiumkunst.net/dataset/som-dutch-classical-works",
+  "identifier": "https://data.podiumkunst.net/dataset/som-dutch-classical-works",
   "name": [
     {
       "@language": "en",
@@ -37,7 +37,7 @@
   ],
   "version": "1.0",
   "includedInDataCatalog": {
-    "@id": "https://lod.podiumkunst.net/datacatalog/pknet"
+    "@id": "https://data.podiumkunst.net/datacatalog/pknet"
   },
   "keywords": [
     {

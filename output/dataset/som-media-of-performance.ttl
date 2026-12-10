@@ -1,6 +1,6 @@
 @prefix schema: <https://schema.org/> .
 
-<https://lod.podiumkunst.net/dataset/som-media-of-performance> a schema:Dataset ;
+<https://data.podiumkunst.net/dataset/som-media-of-performance> a schema:Dataset ;
     schema:about <http://www.wikidata.org/entity/Q617028> ;
     schema:creator <https://podiumkunst.net> ;
     schema:dateCreated "2022-01-01"^^schema:Date ;
@@ -24,7 +24,7 @@
             schema:license <https://creativecommons.org/licenses/by/4.0/> ;
             schema:name "SPARQL-endpoint"@nl ;
             schema:usageInfo <https://www.w3.org/TR/sparql11-protocol/> ] ;
-    schema:identifier "https://lod.podiumkunst.net/dataset/som-media-of-performance" ;
+    schema:identifier "https://data.podiumkunst.net/dataset/som-media-of-performance" ;
     schema:inLanguage "de",
         "en",
         "es",
@@ -32,7 +32,7 @@
         "it",
         "nl",
         "sk" ;
-    schema:includedInDataCatalog <https://lod.podiumkunst.net/datacatalog/pknet> ;
+    schema:includedInDataCatalog <https://data.podiumkunst.net/datacatalog/pknet> ;
     schema:keywords "instruments"@en,
         "media of performance"@en,
         "voices"@en,
